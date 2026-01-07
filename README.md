@@ -1,7 +1,10 @@
-# flutter_nutrient_tracker
+# Flutter nutrient tracker
 
 # TODO
 - [ ] Flutter UI
+    - [ ] Add foods to diary
+    - [ ] Specify the amount of each food in grams
+    - [ ] Make it possible to specify other units (e.g. for eggs : a medium egg instead of 1 gram)
 - [x] Calories
 - [x] Macros
 - [x] Micros

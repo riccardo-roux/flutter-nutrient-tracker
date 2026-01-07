@@ -6,10 +6,10 @@ import 'package:flutter_nutrient_tracker/food/proteins.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
-const double EGG_MASS_IN_G = 44;
+const double EGG_MASS_IN_G = 50;
 const double EGG_PRICE = 0.24;
 
-Food chickenEgg = Food(
+Food rawChickenEgg = Food(
   price: Quantity.exact(EGG_PRICE * 1000 / EGG_MASS_IN_G),
   total_kcal: Quantity.exact(1550),
   vitamins: Vitamins(

@@ -17,6 +17,10 @@ class Quantity {
   Quantity times_scalar(double coef) {
     return Quantity(this.min * coef, this.max * coef);
   }
+
+  double average() {
+    return (min + max) / 2;
+  }
 }
 
 class QuantityWithAbsorption {

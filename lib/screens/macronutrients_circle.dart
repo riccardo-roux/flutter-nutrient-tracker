@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+
+const PI = 3.1415926535;
+
+class MacronutrientsCircle extends StatefulWidget {
+  const MacronutrientsCircle({
+    super.key,
+    required this.proteinProportion,
+    required this.netCarbsProportion,
+    required this.fatProportion,
+  });
+
+  final double proteinProportion;
+  final double netCarbsProportion;
+  final double fatProportion;
+
+  @override
+  State<MacronutrientsCircle> createState() => _MacronutrientsCircleState();
+}
+
+class _MacronutrientsCircleState extends State<MacronutrientsCircle> {
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      size: Size(200, 200),
+      painter: MacronutrientsCirclePainter(
+        proportions: [
+          widget.proteinProportion,
+          widget.netCarbsProportion,
+          widget.fatProportion,
+        ],
+      ),
+    );
+  }
+}
+
+class MacronutrientsCirclePainter extends CustomPainter {
+  const MacronutrientsCirclePainter({required this.proportions});
+
+  ///Protein - green
+  ///Net carbs - blue
+  ///Fat - red
+  final List<double> proportions;
+
+  static const colors = [Colors.green, Colors.blue, Colors.red];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Paint paint = Paint()..style = .fill;
+
+    Offset center = Offset(size.width / 2, size.height / 2);
+
+    double offset = -PI / 2;
+
+    for (int i = 0; i < 3; i++) {
+      paint.color = colors[i];
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: size.width / 2),
+        offset,
+        2 * PI * proportions[i],
+        false,
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false;
+  }
+}

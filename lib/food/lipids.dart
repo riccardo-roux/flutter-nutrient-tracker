@@ -23,8 +23,8 @@ class Lipids {
   Quantity? saturated;
   Quantity? trans;
 
-  Quantity? get_kcal() {
-    return total?.times_scalar(CALORIES_PER_G);
+  Quantity? get_kcal(double grams) {
+    return total?.times_scalar(CALORIES_PER_G * grams / 1000);
   }
 }
 

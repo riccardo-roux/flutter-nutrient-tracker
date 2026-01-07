@@ -19,7 +19,7 @@ class Carbs {
   Quantity? sugars;
   Quantity? added_sugars;
 
-  Quantity? get_kcal() {
+  Quantity? get_kcal(double grams) {
     Quantity real_carbs;
 
     if (net != null) {
@@ -38,6 +38,6 @@ class Carbs {
       }
     }
 
-    return real_carbs.times_scalar(CALORIES_PER_G);
+    return real_carbs.times_scalar(CALORIES_PER_G * grams / 1000);
   }
 }

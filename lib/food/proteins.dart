@@ -32,7 +32,7 @@ class Proteins {
   Quantity? tyrosine;
   Quantity? valine;
 
-  Quantity? get_kcal() {
-    return total?.raw_value.times_scalar(CALORIES_PER_G);
+  Quantity? get_kcal(double grams) {
+    return total?.raw_value.times_scalar(CALORIES_PER_G * grams / 1000);
   }
 }

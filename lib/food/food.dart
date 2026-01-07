@@ -17,18 +17,18 @@ class Food {
     required this.proteins,
   });
 
-  Quantity? total_calories() {
+  Quantity? get_kcal(double grams) {
     if (total_kcal != null) {
       return total_kcal;
     }
 
-    final carbs_kcal = carbs.get_kcal();
+    final carbs_kcal = carbs.get_kcal(grams);
     if (carbs_kcal == null) return null;
 
-    final lipids_kcal = lipids.get_kcal();
+    final lipids_kcal = lipids.get_kcal(grams);
     if (lipids_kcal == null) return null;
 
-    final proteins_kcal = proteins.get_kcal();
+    final proteins_kcal = proteins.get_kcal(grams);
     if (proteins_kcal == null) return null;
 
     return carbs_kcal.add(lipids_kcal).add(proteins_kcal);
@@ -44,4 +44,16 @@ class Food {
   Carbs carbs;
   Lipids lipids;
   Proteins proteins;
+}
+
+class FoodWithQuantity {
+  FoodWithQuantity({
+    required this.food,
+    required this.quantity,
+    required this.name,
+  });
+
+  final Food food;
+  final int quantity;
+  final String name;
 }
