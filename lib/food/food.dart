@@ -25,7 +25,7 @@ class Food {
     : this(
         mass: 0,
         carbs: Carbs(sugars: Sugars()),
-        lipids: Lipids(),
+        lipids: Lipids(omega3: Omega3()),
         minerals: Minerals(),
         proteins: Proteins(),
         vitamins: Vitamins(a: VitaminA(), k: VitaminK()),

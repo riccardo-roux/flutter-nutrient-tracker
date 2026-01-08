@@ -23,11 +23,13 @@ class Quantity {
     return Interval.times(value, absorption);
   }
 
-  Quantity add(Quantity other) {
-    final new_raw = Interval.add(value, other.value)!;
-    final new_absorbed = Interval.add(absorbed(), other.absorbed())!;
+  static Quantity? add(Quantity? a, Quantity? b) {
+    if (a == null && b == null) return null;
 
-    return Quantity(new_raw, Interval(min, max));
+    final new_raw = Interval.add(a?.value, b?.value)!;
+    final new_absorbed = Interval.add(a?.absorbed(), b?.absorbed());
+
+    return Quantity(new_raw, Interval.div(new_absorbed, new_raw));
   }
 
   static Quantity? times_scalar(Quantity? a, double coef) {
@@ -75,13 +77,24 @@ class Interval {
     return Interval(a.min * b.min, a.max * b.max);
   }
 
-  // static Interval? div(Interval? a, Interval? b) {
-  //   if (a == null || b == null) return null;
+  static Interval? div(Interval? a, Interval? b) {
+    if (a == null || b == null) return null;
 
-  //   return Interval(a.min / b.min, a.max / b.max);
-  // }
+    return Interval(a.min / b.max, a.max / b.min);
+  }
 
   double average() {
     return (min + max) / 2;
+  }
+
+  String toString({int? precision}) {
+    final min_string = min.toStringAsFixed(precision ?? 2);
+    final max_string = max.toStringAsFixed(precision ?? 2);
+
+    if (min_string == max_string) {
+      return min_string;
+    }
+
+    return "$min_string - $max_string";
   }
 }

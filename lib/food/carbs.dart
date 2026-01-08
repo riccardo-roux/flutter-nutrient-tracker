@@ -37,10 +37,20 @@ class Carbs {
   Carbs times_scalar(double coef) {
     return Carbs(
       total: Interval.times_scalar(total, coef),
-      fibers: Interval.times_scalar(total, coef),
-      net: Interval.times_scalar(total, coef),
-      starch: Interval.times_scalar(total, coef),
+      fibers: Interval.times_scalar(fibers, coef),
+      net: Interval.times_scalar(net, coef),
+      starch: Interval.times_scalar(starch, coef),
       sugars: sugars.times_scalar(coef),
+    );
+  }
+
+  Carbs add(Carbs other) {
+    return Carbs(
+      total: Interval.add(total, other.total),
+      fibers: Interval.add(fibers, other.fibers),
+      net: Interval.add(net, other.net),
+      starch: Interval.add(starch, other.starch),
+      sugars: sugars.add(other.sugars),
     );
   }
 }

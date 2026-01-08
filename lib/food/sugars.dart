@@ -43,4 +43,16 @@ class Sugars {
       sucrose: Interval.times_scalar(sucrose, coef),
     );
   }
+
+  Sugars add(Sugars other) {
+    return Sugars(
+      total: Interval.add(total, other.total),
+      fructose: Interval.add(fructose, other.fructose),
+      galactose: Interval.add(galactose, other.galactose),
+      glucose: Interval.add(glucose, other.glucose),
+      lactose: Interval.add(lactose, other.lactose),
+      maltose: Interval.add(maltose, other.maltose),
+      sucrose: Interval.add(sucrose, other.sucrose),
+    );
+  }
 }

@@ -31,6 +31,14 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
             netCarbsProportion: net_carbs_kcal!.average() / total_average_kcal,
             fatProportion: fat_kcal!.average() / total_average_kcal,
           ),
+        Text("${widget.food.mass}g"),
+        if (widget.food.price != null)
+          Text("${widget.food.price!.toString()}€"),
+        if (widget.food.water != null)
+          Text("Water : ${widget.food.water!.toString()} g"),
+        if (widget.food.total_kcal != null)
+          Text("${widget.food.total_kcal.toString()} kcal"),
+        if (widget.food.salt != null) Text("Salt : ${widget.food.salt}g"),
       ],
     );
   }

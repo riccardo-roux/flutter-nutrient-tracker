@@ -6,7 +6,7 @@ class Lipids {
     this.total,
     this.monounsaturated,
     this.polyunsaturated,
-    this.omega3,
+    required this.omega3,
     this.omega6,
     this.saturated,
     this.trans,
@@ -18,7 +18,7 @@ class Lipids {
   Interval? total;
   Interval? monounsaturated;
   Interval? polyunsaturated;
-  Omega3? omega3;
+  Omega3 omega3;
   Interval? omega6;
   Interval? saturated;
   Interval? trans;
@@ -33,10 +33,23 @@ class Lipids {
       total: Interval.times_scalar(total, coef),
       monounsaturated: Interval.times_scalar(monounsaturated, coef),
       polyunsaturated: Interval.times_scalar(polyunsaturated, coef),
-      omega3: omega3?.times_scalar(coef),
+      omega3: omega3.times_scalar(coef),
       omega6: Interval.times_scalar(omega6, coef),
       saturated: Interval.times_scalar(saturated, coef),
       trans: Interval.times_scalar(trans, coef),
+    );
+  }
+
+  Lipids add(Lipids other) {
+    return Lipids(
+      cholesterol: Interval.add(cholesterol, other.cholesterol),
+      total: Interval.add(total, other.total),
+      monounsaturated: Interval.add(monounsaturated, other.monounsaturated),
+      polyunsaturated: Interval.add(polyunsaturated, other.polyunsaturated),
+      omega3: omega3.add(other.omega3),
+      omega6: Interval.add(omega6, other.omega6),
+      saturated: Interval.add(saturated, other.saturated),
+      trans: Interval.add(trans, other.trans),
     );
   }
 }
@@ -79,6 +92,14 @@ class Omega3 {
     return Interval.add(
       DHA,
       Interval.times_scalar(ALA, ALA_TO_DHA_CONVERSION_POURCENTAGE),
+    );
+  }
+
+  Omega3 add(Omega3 other) {
+    return Omega3(
+      EPA: Interval.add(EPA, other.EPA),
+      DHA: Interval.add(DHA, other.DHA),
+      ALA: Interval.add(ALA, other.ALA),
     );
   }
 }

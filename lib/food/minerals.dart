@@ -46,4 +46,20 @@ class Minerals {
       zinc: Quantity.times_scalar(zinc, coef),
     );
   }
+
+  Minerals add(Minerals other) {
+    return Minerals(
+      calcium: Quantity.add(calcium, other.calcium),
+      copper: Quantity.add(copper, other.copper),
+      iron: Quantity.add(iron, other.iron),
+      iodine: Quantity.add(iodine, other.iodine),
+      magnesium: Quantity.add(magnesium, other.magnesium),
+      manganese: Quantity.add(manganese, other.manganese),
+      phosphorus: Quantity.add(phosphorus, other.phosphorus),
+      potassium: Quantity.add(potassium, other.potassium),
+      selenium: Quantity.add(selenium, other.selenium),
+      sodium: Quantity.add(sodium, other.sodium),
+      zinc: Quantity.add(zinc, other.zinc),
+    );
+  }
 }

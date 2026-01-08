@@ -52,4 +52,21 @@ class Proteins {
       valine: Interval.times_scalar(valine, coef),
     );
   }
+
+  Proteins add(Proteins other) {
+    return Proteins(
+      total: Quantity.add(total, other.total),
+      cystine: Interval.add(cystine, other.cystine),
+      histidine: Interval.add(histidine, other.histidine),
+      isoleucine: Interval.add(isoleucine, other.isoleucine),
+      leucine: Interval.add(leucine, other.leucine),
+      lysine: Interval.add(lysine, other.lysine),
+      methionine: Interval.add(methionine, other.methionine),
+      phenylalanine: Interval.add(phenylalanine, other.phenylalanine),
+      threonine: Interval.add(threonine, other.threonine),
+      tryptophan: Interval.add(tryptophan, other.tryptophan),
+      tyrosine: Interval.add(tyrosine, other.tyrosine),
+      valine: Interval.add(valine, other.valine),
+    );
+  }
 }

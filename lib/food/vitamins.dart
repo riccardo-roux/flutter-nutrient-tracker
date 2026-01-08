@@ -93,6 +93,13 @@ class VitaminA {
       Interval.times(beta_carotene, BETA_CAROTENE_ABSORPTION),
     );
   }
+
+  VitaminA add(VitaminA other) {
+    return VitaminA(
+      retinol: Interval.add(retinol, other.retinol),
+      beta_carotene: Interval.add(beta_carotene, other.beta_carotene),
+    );
+  }
 }
 
 class VitaminK {
@@ -121,6 +128,13 @@ class VitaminK {
     return Interval.add(
       Interval.times(k1, K1_ABSORPTION),
       Interval.times(k2, K2_ABSORPTION),
+    );
+  }
+
+  VitaminK add(VitaminK other) {
+    return VitaminK(
+      k1: Interval.add(k1, other.k1),
+      k2: Interval.add(k2, other.k2),
     );
   }
 }
