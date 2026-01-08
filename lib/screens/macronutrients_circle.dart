@@ -54,13 +54,17 @@ class MacronutrientsCirclePainter extends CustomPainter {
 
     for (int i = 0; i < 3; i++) {
       paint.color = colors[i];
+      final length = 2 * PI * proportions[i];
+
       canvas.drawArc(
         Rect.fromCircle(center: center, radius: size.width / 2),
         offset,
-        2 * PI * proportions[i],
-        false,
+        length,
+        true,
         paint,
       );
+
+      offset += length;
     }
   }
 

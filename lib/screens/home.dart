@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
-import 'package:flutter_nutrient_tracker/food/foods/foods.dart';
+import 'package:flutter_nutrient_tracker/screens/add_foods.dart';
 import 'package:flutter_nutrient_tracker/screens/nutrients_display.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -11,7 +11,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<FoodWithQuantity> addedFoods = List.empty(growable: true);
+  List<FoodWithName> addedFoods = List.empty(growable: true);
 
   @override
   Widget build(BuildContext context) {
@@ -20,41 +20,45 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Nutrient tracking app"),
       ),
-      body: SingleChildScrollView(
-        child: Expanded(
-          child: ListView.builder(
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: addedFoods.length,
-            itemBuilder: (context, index) {
-              return Row(
-                children: [
-                  Text(addedFoods[index].name),
-                  Text("${addedFoods[index].quantity}g"),
-                  IconButton(
-                    onPressed: () => setState(() => addedFoods.removeAt(index)),
-                    icon: Icon(Icons.delete),
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
+      body: ListView.builder(
+        itemCount: addedFoods.length + 1,
+        itemBuilder: (context, index) {
+          if (index == addedFoods.length) {
+            final total = Food.zero();
+
+            for (int i = 0; i < addedFoods.length; i++) {
+              total.add(addedFoods[i].food);
+            }
+
+            return NutrientsDisplay(food: total);
+          }
+
+          return Row(
+            children: [
+              Text(
+                "${addedFoods[index].name} - ${addedFoods[index].food.mass}g",
+              ),
+              IconButton(
+                onPressed: () => setState(() => addedFoods.removeAt(index)),
+                icon: Icon(Icons.delete, color: Colors.red),
+              ),
+            ],
+          );
+        },
       ),
       floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.add),
         onPressed: () {
           showDialog(
             context: context,
             builder: (context) {
-              return AlertDialog(
-                title: Text("Add food"),
-                content: Column(
-                  children: [
-                    NutrientsDisplay(
-                      food: foods.entries.first.value,
-                      quantity: 150,
-                    ),
-                  ],
-                ),
+              return AddFoodsDialog(
+                addFoodAndClose: (food) {
+                  setState(() {
+                    addedFoods.add(food);
+                  });
+                  Navigator.pop(context);
+                },
               );
             },
           );

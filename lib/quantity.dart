@@ -1,33 +1,87 @@
 class Quantity {
-  const Quantity(this.min, this.max);
+  const Quantity(this.value, this.absorption);
 
-  const Quantity.exact(double value) : this(value, value);
+  Quantity.exact_value(double value, Interval? absorption)
+    : this(Interval.exact(value), absorption);
+
+  Quantity.exact_absorption(Interval value, double absorption)
+    : this(value, Interval.exact(absorption));
+
+  Quantity.exact(double value, double absorption)
+    : this(Interval.exact(value), Interval.exact(absorption));
+
+  final Interval value;
+
+  ///in %
+  final Interval? absorption;
+
+  Interval raw() {
+    return value;
+  }
+
+  Interval? absorbed() {
+    return Interval.times(value, absorption);
+  }
+
+  Quantity add(Quantity other) {
+    final new_raw = Interval.add(value, other.value)!;
+    final new_absorbed = Interval.add(absorbed(), other.absorbed())!;
+
+    return Quantity(new_raw, Interval(min, max));
+  }
+
+  static Quantity? times_scalar(Quantity? a, double coef) {
+    if (a == null) return null;
+
+    return Quantity(Interval.times_scalar(a.value, coef)!, a.absorption);
+  }
+}
+
+class Interval {
+  const Interval(this.min, this.max);
+
+  const Interval.exact(double value) : this(value, value);
 
   final double min;
   final double max;
 
-  Quantity add(Quantity other) {
-    return Quantity(this.min + other.min, this.max + other.max);
+  static Interval? add(Interval? a, Interval? b) {
+    if (a == null && b == null) return null;
+
+    Interval new_a = a ?? Interval.exact(0);
+    Interval new_b = b ?? Interval.exact(0);
+
+    return Interval(new_a.min + new_b.min, new_a.max + new_b.max);
   }
 
-  Quantity sub(Quantity other) {
-    return Quantity(this.min - other.min, this.max - other.max);
+  static Interval? sub(Interval? a, Interval? b) {
+    if (a == null && b == null) return null;
+
+    Interval new_a = a ?? Interval.exact(0);
+    Interval new_b = b ?? Interval.exact(0);
+
+    return Interval(new_a.min - new_b.min, new_a.max - new_b.max);
   }
 
-  Quantity times_scalar(double coef) {
-    return Quantity(this.min * coef, this.max * coef);
+  static Interval? times_scalar(Interval? a, double coef) {
+    if (a == null) return null;
+
+    return Interval(a.min * coef, a.max * coef);
   }
+
+  static Interval? times(Interval? a, Interval? b) {
+    if (a == null || b == null) return null;
+
+    return Interval(a.min * b.min, a.max * b.max);
+  }
+
+  // static Interval? div(Interval? a, Interval? b) {
+  //   if (a == null || b == null) return null;
+
+  //   return Interval(a.min / b.min, a.max / b.max);
+  // }
 
   double average() {
     return (min + max) / 2;
   }
-}
-
-class QuantityWithAbsorption {
-  const QuantityWithAbsorption(this.raw_value, this.absorption);
-
-  const QuantityWithAbsorption.raw(Quantity raw_value) : this(raw_value, null);
-
-  final Quantity raw_value;
-  final Quantity? absorption;
 }

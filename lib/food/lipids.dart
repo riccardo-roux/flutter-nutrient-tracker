@@ -14,32 +14,71 @@ class Lipids {
 
   static const double CALORIES_PER_G = 9;
 
-  Quantity? cholesterol;
-  Quantity? total;
-  Quantity? monounsaturated;
-  Quantity? polyunsaturated;
+  Interval? cholesterol;
+  Interval? total;
+  Interval? monounsaturated;
+  Interval? polyunsaturated;
   Omega3? omega3;
-  Quantity? omega6;
-  Quantity? saturated;
-  Quantity? trans;
+  Interval? omega6;
+  Interval? saturated;
+  Interval? trans;
 
-  Quantity? get_kcal(double grams) {
-    return total?.times_scalar(CALORIES_PER_G * grams / 1000);
+  Interval? get_kcal() {
+    return Interval.times_scalar(total, CALORIES_PER_G);
+  }
+
+  Lipids times_scalar(double coef) {
+    return Lipids(
+      cholesterol: Interval.times_scalar(cholesterol, coef),
+      total: Interval.times_scalar(total, coef),
+      monounsaturated: Interval.times_scalar(monounsaturated, coef),
+      polyunsaturated: Interval.times_scalar(polyunsaturated, coef),
+      omega3: omega3?.times_scalar(coef),
+      omega6: Interval.times_scalar(omega6, coef),
+      saturated: Interval.times_scalar(saturated, coef),
+      trans: Interval.times_scalar(trans, coef),
+    );
   }
 }
 
 class Omega3 {
-  Omega3({this.total, this.EPA, this.DHA, this.ALA});
+  Omega3({this.EPA, this.DHA, this.ALA});
 
   static const ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN = 0.08;
   static const ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN = 0.21;
 
   static const ALA_TO_DHA_CONVERSION_POURCENTAGE = 0.001;
 
-  Quantity? total;
-  Quantity? EPA;
-  Quantity? DHA;
+  Interval? EPA;
+  Interval? DHA;
 
-  ///Very poorly converted to usable EPA/DHA (1-5%)
-  Quantity? ALA;
+  ///Very poorly converted to usable EPA/DHA
+  Interval? ALA;
+
+  Omega3 times_scalar(double coef) {
+    return Omega3(
+      EPA: Interval.times_scalar(EPA, coef),
+      DHA: Interval.times_scalar(DHA, coef),
+      ALA: Interval.times_scalar(ALA, coef),
+    );
+  }
+
+  Interval? get_equivalent_EPA(bool is_male) {
+    return Interval.add(
+      EPA,
+      Interval.times_scalar(
+        ALA,
+        is_male
+            ? ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN
+            : ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN,
+      ),
+    );
+  }
+
+  Interval? get_equivalent_DHA() {
+    return Interval.add(
+      DHA,
+      Interval.times_scalar(ALA, ALA_TO_DHA_CONVERSION_POURCENTAGE),
+    );
+  }
 }

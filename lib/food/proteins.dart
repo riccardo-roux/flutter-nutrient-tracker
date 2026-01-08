@@ -18,21 +18,38 @@ class Proteins {
 
   static const double CALORIES_PER_G = 4;
 
-  QuantityWithAbsorption? total;
+  Quantity? total;
 
-  Quantity? cystine;
-  Quantity? histidine;
-  Quantity? isoleucine;
-  Quantity? leucine;
-  Quantity? lysine;
-  Quantity? methionine;
-  Quantity? phenylalanine;
-  Quantity? threonine;
-  Quantity? tryptophan;
-  Quantity? tyrosine;
-  Quantity? valine;
+  Interval? cystine;
+  Interval? histidine;
+  Interval? isoleucine;
+  Interval? leucine;
+  Interval? lysine;
+  Interval? methionine;
+  Interval? phenylalanine;
+  Interval? threonine;
+  Interval? tryptophan;
+  Interval? tyrosine;
+  Interval? valine;
 
-  Quantity? get_kcal(double grams) {
-    return total?.raw_value.times_scalar(CALORIES_PER_G * grams / 1000);
+  Interval? get_kcal() {
+    return Interval.times_scalar(total?.raw(), CALORIES_PER_G);
+  }
+
+  Proteins times_scalar(double coef) {
+    return Proteins(
+      total: Quantity.times_scalar(total, coef),
+      cystine: Interval.times_scalar(cystine, coef),
+      histidine: Interval.times_scalar(histidine, coef),
+      isoleucine: Interval.times_scalar(isoleucine, coef),
+      leucine: Interval.times_scalar(leucine, coef),
+      lysine: Interval.times_scalar(lysine, coef),
+      methionine: Interval.times_scalar(methionine, coef),
+      phenylalanine: Interval.times_scalar(phenylalanine, coef),
+      threonine: Interval.times_scalar(threonine, coef),
+      tryptophan: Interval.times_scalar(tryptophan, coef),
+      tyrosine: Interval.times_scalar(tyrosine, coef),
+      valine: Interval.times_scalar(valine, coef),
+    );
   }
 }
