@@ -13,25 +13,82 @@ class AddFoodsDialog extends StatefulWidget {
 }
 
 class _AddFoodsDialogState extends State<AddFoodsDialog> {
+  String? selectedFoodId;
+
+  TextEditingController quantityController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text("Add food"),
       content: Column(
         children: [
-          NutrientsDisplay(food: foods.entries.first.value.for_mass(150)),
+          ListView.builder(
+            itemCount: foods.length + 2,
+            itemBuilder: (context, index) {
+              if (index < foods.length) {
+                final item = foods.entries.elementAt(index);
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      if (selectedFoodId == item.key) {
+                        selectedFoodId = null;
+                      } else {
+                        selectedFoodId = item.key;
+                      }
+                    });
+                  },
+                  child: Column(
+                    children: [
+                      Text(
+                        item.key,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              if (index == foods.length) {
+                return TextField(
+                  controller: quantityController,
+                  decoration: InputDecoration(hint: Text("Quantity in grams")),
+                );
+              }
+
+              if (index == foods.length + 1) {
+                if (selectedFoodId != null) {
+                  return NutrientsDisplay(
+                    food: foods[selectedFoodId]!.for_mass(
+                      double.tryParse(quantityController.text) ?? 0,
+                    ),
+                  );
+                }
+              }
+
+              return null;
+            },
+          ),
         ],
       ),
       actions: [
         TextButton(
-          onPressed: () {
-            widget.addFoodAndClose(
-              FoodWithName(
-                food: foods.entries.first.value.for_mass(150),
-                name: foods.entries.first.key,
-              ),
-            );
-          },
+          onPressed: selectedFoodId == null
+              ? null
+              : () {
+                  final food = foods[selectedFoodId];
+
+                  if (food == null) return;
+
+                  widget.addFoodAndClose(
+                    FoodWithName(
+                      food: food.for_mass(
+                        double.tryParse(quantityController.text) ?? 0,
+                      ),
+                      name: selectedFoodId!,
+                    ),
+                  );
+                },
           child: Text("OK"),
         ),
       ],
