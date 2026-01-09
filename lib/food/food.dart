@@ -74,7 +74,6 @@ class Food {
   Interval? total_kcal;
   Interval? salt;
 
-  ///In mg
   Quantity? choline;
 
   Vitamins vitamins;

@@ -15,13 +15,13 @@ class Sugars {
 
   Sugars.zero()
     : this(
-        total: Interval.exact(0),
-        fructose: Interval.exact(0),
-        galactose: Interval.exact(0),
-        glucose: Interval.exact(0),
-        lactose: Interval.exact(0),
-        maltose: Interval.exact(0),
-        sucrose: Interval.exact(0),
+        total: Interval.exact(0, 0),
+        fructose: Interval.exact(0, 0),
+        galactose: Interval.exact(0, 0),
+        glucose: Interval.exact(0, 0),
+        lactose: Interval.exact(0, 0),
+        maltose: Interval.exact(0, 0),
+        sucrose: Interval.exact(0, 0),
       );
 
   static const double CALORIES_PER_G = 4;

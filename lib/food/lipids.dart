@@ -88,12 +88,8 @@ class Lipids {
       child: Column(
         children: [
           Text("Lipids", style: Theme.of(context).textTheme.headlineMedium),
-          IntervalWidget(
-            name: "Cholesterol",
-            interval: cholesterol,
-            unit: "mg",
-          ),
-          IntervalWidget(name: "Total fat", interval: total, unit: "mg"),
+          IntervalWidget(name: "Cholesterol", interval: cholesterol, unit: "g"),
+          IntervalWidget(name: "Total fat", interval: total, unit: "g"),
           IntervalWidget(
             name: "Monounsaturated fat",
             interval: monounsaturated,

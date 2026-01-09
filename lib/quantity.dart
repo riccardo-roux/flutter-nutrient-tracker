@@ -1,22 +1,30 @@
+import 'dart:math';
+
 import 'package:flutter_nutrient_tracker/food/absorption.dart';
 
 class Quantity {
   const Quantity(this.value, this.absorption);
 
-  Quantity.exact_value(double value, Interval? absorption)
-    : this(Interval.exact(value), absorption);
+  Quantity.exact_value(double value, Interval? absorption, int powerOfTen)
+    : this(Interval.exact(value, powerOfTen), absorption);
 
-  Quantity.exact_absorption(Interval value, double absorption)
-    : this(value, Interval.exact(absorption));
+  Quantity.exact_absorption(Interval value, double absorption, int powerOfTen)
+    : this(value, Interval.exact(absorption, powerOfTen));
 
-  Quantity.exact(double value, double absorption)
-    : this(Interval.exact(value), Interval.exact(absorption));
+  Quantity.exact(double value, double absorption, int powerOfTen)
+    : this(
+        Interval.exact(value, powerOfTen),
+        Interval.exact(absorption, powerOfTen),
+      );
 
   Quantity.defaultAbsorption(Interval value, AbsorptionData data)
     : this(value, getDefaultAbsorption(data));
 
-  Quantity.defaultAbsorptionExact(double value, AbsorptionData data)
-    : this(Interval.exact(value), getDefaultAbsorption(data));
+  Quantity.defaultAbsorptionExact(
+    double value,
+    AbsorptionData data,
+    int powerOfTen,
+  ) : this(Interval.exact(value, powerOfTen), getDefaultAbsorption(data));
 
   Map toJson() => {"value": value, "absorption": absorption};
 
@@ -53,10 +61,15 @@ class Quantity {
   }
 }
 
+///One should always store values in the base unit (g, m, oz, €), not sub-units (kg, mg, km, mm...)
 class Interval {
   const Interval(this.min, this.max);
 
-  const Interval.exact(double value) : this(value, value);
+  Interval.withPowerOfTen(double min, double max, int powerOfTen)
+    : this(min * pow(10, powerOfTen), max * pow(10, powerOfTen));
+
+  Interval.exact(double value, int powerOfTen)
+    : this(value * pow(10, powerOfTen), value * pow(10, powerOfTen));
 
   Map<String, double> toJson() => {"min": min, "max": max};
 
@@ -70,8 +83,8 @@ class Interval {
   static Interval? add(Interval? a, Interval? b) {
     if (a == null && b == null) return null;
 
-    Interval new_a = a ?? Interval.exact(0);
-    Interval new_b = b ?? Interval.exact(0);
+    Interval new_a = a ?? Interval.exact(0, 0);
+    Interval new_b = b ?? Interval.exact(0, 0);
 
     return Interval(new_a.min + new_b.min, new_a.max + new_b.max);
   }
@@ -79,8 +92,8 @@ class Interval {
   static Interval? sub(Interval? a, Interval? b) {
     if (a == null && b == null) return null;
 
-    Interval new_a = a ?? Interval.exact(0);
-    Interval new_b = b ?? Interval.exact(0);
+    Interval new_a = a ?? Interval.exact(0, 0);
+    Interval new_b = b ?? Interval.exact(0, 0);
 
     return Interval(new_a.min - new_b.min, new_a.max - new_b.max);
   }

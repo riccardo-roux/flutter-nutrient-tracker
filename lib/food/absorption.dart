@@ -45,7 +45,7 @@ enum AbsorptionData {
 Interval getDefaultAbsorption(AbsorptionData data) {
   switch (data) {
     case .retinol:
-      return Interval.exact(0.8);
+      return Interval.exact(0.8, 0);
     case .betaCarotene:
       return Interval(0.1, 0.9);
     case .hemeIron:
@@ -73,7 +73,7 @@ Interval getDefaultAbsorption(AbsorptionData data) {
     case .plantSelenium:
       return Interval(0.5, 0.9);
     case .d2:
-      return Interval.exact(50);
+      return Interval.exact(0.5, 0);
     case .d3:
       return Interval(0.5, 0.8);
     case .e:
@@ -83,11 +83,11 @@ Interval getDefaultAbsorption(AbsorptionData data) {
     case .animalK2:
       return Interval(0.5, 0.8);
     case .plantK2:
-      return Interval.exact(0.5);
+      return Interval.exact(0.5, 0);
     case .c:
-      return Interval.exact(0.98);
+      return Interval.exact(0.98, 0);
     case .b12:
-      return Interval.exact(0.5);
+      return Interval.exact(0.5, 0);
     case .b5:
       return Interval(0.5, 1);
     case .animalB7:
@@ -105,8 +105,8 @@ Interval getDefaultAbsorption(AbsorptionData data) {
     case .chromium:
       return Interval(0.005, 0.02);
     case .animalIodine:
-      return Interval.exact(0.97);
+      return Interval.exact(0.97, 0);
     case .plantIodine:
-      return Interval.exact(0.9);
+      return Interval.exact(0.9, 0);
   }
 }

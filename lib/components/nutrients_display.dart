@@ -41,7 +41,7 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
         QuantityWidget(
           name: "Choline",
           quantity: widget.food.choline,
-          unit: "mg",
+          unit: "g",
         ),
 
         widget.food.vitamins.getWidget(context),

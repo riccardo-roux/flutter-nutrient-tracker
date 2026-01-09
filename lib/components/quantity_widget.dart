@@ -23,12 +23,22 @@ class _QuantityWidgetState extends State<QuantityWidget> {
     Widget quantity_widget;
 
     Quantity new_quantity =
-        widget.quantity ?? Quantity.exact_value(double.infinity, null);
+        widget.quantity ?? Quantity.exact_value(double.infinity, null, 0);
     String unit = widget.unit;
 
-    if (new_quantity.value.min < 1 && unit == "mg") {
+    if (new_quantity.value.min < 1 && unit == "g") {
       new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
-      unit = "μg";
+      unit = "mg";
+
+      if (new_quantity.value.min < 1) {
+        new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
+        unit = "μg";
+
+        if (new_quantity.value.min < 1) {
+          new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
+          unit = "ng";
+        }
+      }
     }
 
     if (widget.quantity == null) {
