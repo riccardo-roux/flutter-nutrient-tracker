@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/quantity_widget.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 const NON_HEME_IRON_ABSORPTION = Interval(0.02, 0.20);
@@ -96,6 +98,30 @@ class Minerals {
       selenium: Quantity.add(selenium, other.selenium),
       sodium: Quantity.add(sodium, other.sodium),
       zinc: Quantity.add(zinc, other.zinc),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Column(
+        children: [
+          Text("Minerals", style: Theme.of(context).textTheme.headlineMedium),
+          QuantityWidget(name: "Calcium", quantity: calcium, unit: "mg"),
+          QuantityWidget(name: "Chromium", quantity: chromium, unit: "mg"),
+          QuantityWidget(name: "Copper", quantity: copper, unit: "mg"),
+          QuantityWidget(name: "Iron", quantity: iron, unit: "mg"),
+          QuantityWidget(name: "Iodine", quantity: iodine, unit: "mg"),
+          QuantityWidget(name: "Magnesium", quantity: magnesium, unit: "mg"),
+          QuantityWidget(name: "Manganese", quantity: manganese, unit: "mg"),
+          QuantityWidget(name: "Phosphorus", quantity: phosphorus, unit: "mg"),
+          QuantityWidget(name: "Potassium", quantity: potassium, unit: "mg"),
+          QuantityWidget(name: "Selenium", quantity: selenium, unit: "mg"),
+          QuantityWidget(name: "Sodium", quantity: sodium, unit: "mg"),
+          QuantityWidget(name: "Zinc", quantity: zinc, unit: "mg"),
+        ],
+      ),
     );
   }
 }

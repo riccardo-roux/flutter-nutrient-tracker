@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/interval_widget.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 class Sugars {
@@ -75,6 +77,25 @@ class Sugars {
       lactose: Interval.add(lactose, other.lactose),
       maltose: Interval.add(maltose, other.maltose),
       sucrose: Interval.add(sucrose, other.sucrose),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: Column(
+        children: [
+          Text("Sugars", style: Theme.of(context).textTheme.headlineSmall),
+          IntervalWidget(name: "Total", interval: total, unit: "g"),
+          IntervalWidget(name: "Fructose", interval: fructose, unit: "g"),
+          IntervalWidget(name: "Galactose", interval: galactose, unit: "g"),
+          IntervalWidget(name: "Glucose", interval: glucose, unit: "g"),
+          IntervalWidget(name: "Lactose", interval: lactose, unit: "g"),
+          IntervalWidget(name: "Maltose", interval: maltose, unit: "g"),
+          IntervalWidget(name: "Sucrose", interval: sucrose, unit: "g"),
+        ],
+      ),
     );
   }
 }

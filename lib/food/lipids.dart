@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/interval_widget.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 class Lipids {
@@ -38,7 +40,9 @@ class Lipids {
     );
   }
 
+  ///in mg
   Interval? cholesterol;
+
   Interval? total;
   Interval? monounsaturated;
   Interval? polyunsaturated;
@@ -74,6 +78,38 @@ class Lipids {
       omega6: Interval.add(omega6, other.omega6),
       saturated: Interval.add(saturated, other.saturated),
       trans: Interval.add(trans, other.trans),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Column(
+        children: [
+          Text("Lipids", style: Theme.of(context).textTheme.headlineMedium),
+          IntervalWidget(
+            name: "Cholesterol",
+            interval: cholesterol,
+            unit: "mg",
+          ),
+          IntervalWidget(name: "Total fat", interval: total, unit: "mg"),
+          IntervalWidget(
+            name: "Monounsaturated fat",
+            interval: monounsaturated,
+            unit: "g",
+          ),
+          IntervalWidget(
+            name: "Polyunsaturated fat",
+            interval: polyunsaturated,
+            unit: "g",
+          ),
+          omega3.getWidget(context),
+          IntervalWidget(name: "Omega-6", interval: omega6, unit: "g"),
+          IntervalWidget(name: "Saturated fat", interval: saturated, unit: "g"),
+          IntervalWidget(name: "Trans fat", interval: trans, unit: "g"),
+        ],
+      ),
     );
   }
 }
@@ -130,6 +166,20 @@ class Omega3 {
       EPA: Interval.add(EPA, other.EPA),
       DHA: Interval.add(DHA, other.DHA),
       ALA: Interval.add(ALA, other.ALA),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+      child: Column(
+        children: [
+          Text("Omega-3", style: Theme.of(context).textTheme.headlineSmall),
+          IntervalWidget(name: "EPA", interval: EPA, unit: "g"),
+          IntervalWidget(name: "DHA", interval: DHA, unit: "g"),
+          IntervalWidget(name: "ALA", interval: ALA, unit: "g"),
+        ],
+      ),
     );
   }
 }

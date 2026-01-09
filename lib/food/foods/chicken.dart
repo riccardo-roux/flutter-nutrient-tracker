@@ -57,7 +57,7 @@ Food getChickenEgg(bool will_be_cooked) {
       sugars: Sugars.zero()..glucose = Interval(0.06, 0.4),
     ),
     lipids: Lipids(
-      cholesterol: Interval(0.344, 0.405),
+      cholesterol: Interval(344, 405),
       total: Interval(9.7, 9.9),
       saturated: Interval(2.62, 2.66),
       monounsaturated: Interval(3.6, 3.7),
@@ -73,7 +73,7 @@ Food getChickenEgg(bool will_be_cooked) {
     proteins: Proteins(
       total: Quantity(
         Interval(11.8, 13.1),
-        will_be_cooked ? Interval.exact(90) : Interval(50, 60),
+        will_be_cooked ? Interval.exact(0.90) : Interval(0.50, 0.60),
       ),
     ),
   );

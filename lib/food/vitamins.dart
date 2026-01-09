@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_nutrient_tracker/components/quantity_widget.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 ///Everything is in mg
@@ -99,6 +101,31 @@ class Vitamins {
       d: Quantity.add(d, other.d),
       e: Quantity.add(e, other.e),
       k: Quantity.add(k, other.k),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Column(
+        children: [
+          Text("Vitamins", style: Theme.of(context).textTheme.headlineMedium),
+          QuantityWidget(name: "Vitamin B1", quantity: b1, unit: "mg"),
+          QuantityWidget(name: "Vitamin B2", quantity: b2, unit: "mg"),
+          QuantityWidget(name: "Vitamin B3", quantity: b3, unit: "mg"),
+          QuantityWidget(name: "Vitamin B5", quantity: b5, unit: "mg"),
+          QuantityWidget(name: "Vitamin B6", quantity: b6, unit: "mg"),
+          QuantityWidget(name: "Vitamin B7", quantity: b7, unit: "mg"),
+          QuantityWidget(name: "Vitamin B12", quantity: b12, unit: "mg"),
+          QuantityWidget(name: "Folate", quantity: folate, unit: "mg"),
+          QuantityWidget(name: "Vitamin A", quantity: a, unit: "mg"),
+          QuantityWidget(name: "Vitamin C", quantity: c, unit: "mg"),
+          QuantityWidget(name: "Vitamin D", quantity: d, unit: "mg"),
+          QuantityWidget(name: "Vitamin E", quantity: e, unit: "mg"),
+          QuantityWidget(name: "Vitamin K", quantity: k, unit: "mg"),
+        ],
+      ),
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/interval_widget.dart';
 import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
@@ -69,6 +71,26 @@ class Carbs {
       net: Interval.add(net, other.net),
       starch: Interval.add(starch, other.starch),
       sugars: sugars.add(other.sugars),
+    );
+  }
+
+  Widget getWidget(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Column(
+        children: [
+          Text(
+            "Carbohydrates",
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
+          IntervalWidget(name: "Total", interval: total, unit: "g"),
+          IntervalWidget(name: "Fibers", interval: fibers, unit: "g"),
+          IntervalWidget(name: "Net carbs", interval: net, unit: "g"),
+          IntervalWidget(name: "Starch", interval: starch, unit: "g"),
+          sugars.getWidget(context),
+        ],
+      ),
     );
   }
 }

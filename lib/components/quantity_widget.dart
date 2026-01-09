@@ -20,14 +20,21 @@ class QuantityWidget extends StatefulWidget {
 class _QuantityWidgetState extends State<QuantityWidget> {
   @override
   Widget build(BuildContext context) {
-    if (widget.quantity == null) return SizedBox.shrink();
+    Widget quantity_widget;
 
-    Quantity new_quantity = widget.quantity!;
+    Quantity new_quantity =
+        widget.quantity ?? Quantity.exact_value(double.infinity, null);
     String unit = widget.unit;
 
     if (new_quantity.value.min < 1 && unit == "mg") {
       new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
       unit = "μg";
+    }
+
+    if (widget.quantity == null) {
+      quantity_widget = Text("? $unit", style: TextStyle(color: Colors.red));
+    } else {
+      quantity_widget = Text("${new_quantity.value.toString()} $unit");
     }
 
     return Container(
@@ -39,7 +46,7 @@ class _QuantityWidgetState extends State<QuantityWidget> {
         children: [
           if (widget.name != null)
             Text(widget.name!, style: TextStyle(fontWeight: FontWeight.bold)),
-          Text("${new_quantity.value.toString()}$unit"),
+          quantity_widget,
 
           if (new_quantity.absorbed() != null)
             Text(
