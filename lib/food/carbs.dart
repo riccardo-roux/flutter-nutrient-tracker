@@ -6,6 +6,24 @@ class Carbs {
 
   static const double CALORIES_PER_G = 4;
 
+  Map toJson() => {
+    "total": total,
+    "fibers": fibers,
+    "net": net,
+    "starch": starch,
+    "sugars": sugars,
+  };
+
+  factory Carbs.fromJson(Map map) {
+    return Carbs(
+      total: map["total"],
+      fibers: map["fibers"],
+      net: map["net"],
+      starch: map["starch"],
+      sugars: map["sugars"],
+    );
+  }
+
   Interval? total;
   Interval? fibers;
   Interval? net;

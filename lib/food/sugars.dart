@@ -24,6 +24,28 @@ class Sugars {
 
   static const double CALORIES_PER_G = 4;
 
+  Map toJson() => {
+    "total": total,
+    "fructose": fructose,
+    "galactose": galactose,
+    "glucose": glucose,
+    "lactose": lactose,
+    "maltose": maltose,
+    "sucrose": sucrose,
+  };
+
+  factory Sugars.fromJson(Map map) {
+    return Sugars(
+      total: map["total"],
+      fructose: map["fructose"],
+      galactose: map["galactose"],
+      glucose: map["glucose"],
+      lactose: map["lactose"],
+      maltose: map["maltose"],
+      sucrose: map["sucrose"],
+    );
+  }
+
   Interval? total;
   Interval? fructose;
   Interval? galactose;

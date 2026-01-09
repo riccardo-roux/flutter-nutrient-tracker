@@ -18,6 +18,38 @@ class Proteins {
 
   static const double CALORIES_PER_G = 4;
 
+  Map toJson() => {
+    "total": total,
+    "cystine": cystine,
+    "histidine": histidine,
+    "isoleucine": isoleucine,
+    "leucine": leucine,
+    "lysine": lysine,
+    "methionine": methionine,
+    "phenylalanine": phenylalanine,
+    "threonine": threonine,
+    "tryptophan": tryptophan,
+    "tyrosine": tyrosine,
+    "valine": valine,
+  };
+
+  factory Proteins.fromJson(Map map) {
+    return Proteins(
+      total: map["total"],
+      cystine: map["cystine"],
+      histidine: map["histidine"],
+      isoleucine: map["isoleucine"],
+      leucine: map["leucine"],
+      lysine: map["lysine"],
+      methionine: map["methionine"],
+      phenylalanine: map["phenylalanine"],
+      threonine: map["threonine"],
+      tryptophan: map["tryptophan"],
+      tyrosine: map["tyrosine"],
+      valine: map["valine"],
+    );
+  }
+
   Quantity? total;
 
   Interval? cystine;

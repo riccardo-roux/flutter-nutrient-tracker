@@ -1,12 +1,13 @@
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
-const NON_HEME_IRON_ABSORPTION = Interval(2, 20);
-const HEME_IRON_ABSORPTION = Interval(15, 35);
+const NON_HEME_IRON_ABSORPTION = Interval(0.02, 0.20);
+const HEME_IRON_ABSORPTION = Interval(0.15, 0.35);
 
 ///Everything is in mg
 class Minerals {
   Minerals({
     this.calcium,
+    this.chromium,
     this.copper,
     this.iron,
     this.iodine,
@@ -19,7 +20,40 @@ class Minerals {
     this.zinc,
   });
 
+  Map toJson() => {
+    "calcium": calcium,
+    "chromium": chromium,
+    "copper": copper,
+    "iron": iron,
+    "iodine": iodine,
+    "magnesium": magnesium,
+    "manganese": manganese,
+    "phosphorus": phosphorus,
+    "potassium": potassium,
+    "selenium": selenium,
+    "sodium": sodium,
+    "zinc": zinc,
+  };
+
+  factory Minerals.fromJson(Map map) {
+    return Minerals(
+      calcium: map["calcium"],
+      chromium: map["chromium"],
+      copper: map["copper"],
+      iron: map["iron"],
+      iodine: map["iodine"],
+      magnesium: map["magnesium"],
+      manganese: map["manganese"],
+      phosphorus: map["phosphorus"],
+      potassium: map["potassium"],
+      selenium: map["selenium"],
+      sodium: map["sodium"],
+      zinc: map["zinc"],
+    );
+  }
+
   Quantity? calcium;
+  Quantity? chromium;
   Quantity? copper;
   Quantity? iron;
   Quantity? iodine;
@@ -34,6 +68,7 @@ class Minerals {
   Minerals times_scalar(double coef) {
     return Minerals(
       calcium: Quantity.times_scalar(calcium, coef),
+      chromium: Quantity.times_scalar(chromium, coef),
       copper: Quantity.times_scalar(copper, coef),
       iron: Quantity.times_scalar(iron, coef),
       iodine: Quantity.times_scalar(iodine, coef),
@@ -50,6 +85,7 @@ class Minerals {
   Minerals add(Minerals other) {
     return Minerals(
       calcium: Quantity.add(calcium, other.calcium),
+      chromium: Quantity.add(chromium, other.chromium),
       copper: Quantity.add(copper, other.copper),
       iron: Quantity.add(iron, other.iron),
       iodine: Quantity.add(iodine, other.iodine),

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_nutrient_tracker/food/foods/chicken.dart';
 import 'package:flutter_nutrient_tracker/screens/home.dart';
 
 void main() {
@@ -13,6 +16,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Nutrient tracking app',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      debugShowCheckedModeBanner: false,
       home: const HomeScreen(),
     );
   }

@@ -8,27 +8,63 @@ class Vitamins {
     this.b3,
     this.b5,
     this.b6,
+    this.b7,
     this.b12,
     this.folate,
-    required this.a,
+    this.a,
     this.c,
     this.d,
     this.e,
-    required this.k,
+    this.k,
   });
+
+  Map toJson() => {
+    "b1": b1,
+    "b2": b2,
+    "b3": b3,
+    "b5": b5,
+    "b6": b6,
+    "b7": b7,
+    "b12": b12,
+    "folate": folate,
+    "a": a,
+    "c": c,
+    "d": d,
+    "e": e,
+    "k": k,
+  };
+
+  factory Vitamins.fromJson(Map map) {
+    return Vitamins(
+      b1: map["b1"],
+      b2: map["b2"],
+      b3: map["b3"],
+      b5: map["b5"],
+      b6: map["b6"],
+      b7: map["b7"],
+      b12: map["b12"],
+      folate: map["folate"],
+      a: map["a"],
+      c: map["c"],
+      d: map["d"],
+      e: map["e"],
+      k: map["k"],
+    );
+  }
 
   Quantity? b1;
   Quantity? b2;
   Quantity? b3;
   Quantity? b5;
   Quantity? b6;
+  Quantity? b7;
   Quantity? b12;
   Quantity? folate;
-  VitaminA a;
+  Quantity? a;
   Quantity? c;
   Quantity? d;
   Quantity? e;
-  VitaminK k;
+  Quantity? k;
 
   Vitamins times_scalar(double coef) {
     return Vitamins(
@@ -37,13 +73,14 @@ class Vitamins {
       b3: Quantity.times_scalar(b3, coef),
       b5: Quantity.times_scalar(b5, coef),
       b6: Quantity.times_scalar(b6, coef),
+      b7: Quantity.times_scalar(b7, coef),
       b12: Quantity.times_scalar(b12, coef),
       folate: Quantity.times_scalar(folate, coef),
-      a: a.times_scalar(coef),
+      a: Quantity.times_scalar(a, coef),
       c: Quantity.times_scalar(c, coef),
       d: Quantity.times_scalar(d, coef),
       e: Quantity.times_scalar(e, coef),
-      k: k.times_scalar(coef),
+      k: Quantity.times_scalar(k, coef),
     );
   }
 
@@ -54,87 +91,14 @@ class Vitamins {
       b3: Quantity.add(b3, other.b3),
       b5: Quantity.add(b5, other.b5),
       b6: Quantity.add(b6, other.b6),
+      b7: Quantity.add(b7, other.b7),
       b12: Quantity.add(b12, other.b12),
       folate: Quantity.add(folate, other.folate),
-      a: a.add(other.a),
+      a: Quantity.add(a, other.a),
       c: Quantity.add(c, other.c),
       d: Quantity.add(d, other.d),
       e: Quantity.add(e, other.e),
-      k: k.add(other.k),
-    );
-  }
-}
-
-class VitaminA {
-  VitaminA({this.retinol, this.beta_carotene});
-
-  static const RETINOL_ABSORPTION = Interval(0.75, 1);
-  static const BETA_CAROTENE_ABSORPTION = Interval(0.1, 0.3);
-
-  Interval? retinol;
-  Interval? beta_carotene;
-
-  VitaminA times_scalar(double coef) {
-    return VitaminA(
-      retinol: Interval.times_scalar(retinol, coef),
-      beta_carotene: Interval.times_scalar(beta_carotene, coef),
-    );
-  }
-
-  Interval? get_raw() {
-    return Interval.add(retinol, beta_carotene);
-  }
-
-  Interval? get_absorbed() {
-    if (retinol == null && beta_carotene == null) return null;
-
-    return Interval.add(
-      Interval.times(retinol, RETINOL_ABSORPTION),
-      Interval.times(beta_carotene, BETA_CAROTENE_ABSORPTION),
-    );
-  }
-
-  VitaminA add(VitaminA other) {
-    return VitaminA(
-      retinol: Interval.add(retinol, other.retinol),
-      beta_carotene: Interval.add(beta_carotene, other.beta_carotene),
-    );
-  }
-}
-
-class VitaminK {
-  VitaminK({this.k1, this.k2});
-
-  static const K1_ABSORPTION = Interval(0.1, 0.2);
-  static const K2_ABSORPTION = Interval(0.5, 0.6);
-
-  Interval? k1;
-  Interval? k2;
-
-  VitaminK times_scalar(double coef) {
-    return VitaminK(
-      k1: Interval.times_scalar(k1, coef),
-      k2: Interval.times_scalar(k2, coef),
-    );
-  }
-
-  Interval? get_raw() {
-    return Interval.add(k1, k2);
-  }
-
-  Interval? get_absorbed() {
-    if (k1 == null && k2 == null) return null;
-
-    return Interval.add(
-      Interval.times(k1, K1_ABSORPTION),
-      Interval.times(k2, K2_ABSORPTION),
-    );
-  }
-
-  VitaminK add(VitaminK other) {
-    return VitaminK(
-      k1: Interval.add(k1, other.k1),
-      k2: Interval.add(k2, other.k2),
+      k: Quantity.add(k, other.k),
     );
   }
 }

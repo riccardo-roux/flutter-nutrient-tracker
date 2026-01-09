@@ -17,6 +17,7 @@ Food getChickenEgg(bool will_be_cooked) {
     price: Interval.exact(EGG_PRICE * 100 / EGG_MASS_IN_G),
     water: Interval.exact(76.3),
     total_kcal: Interval.exact(140),
+    choline: Quantity.exact_value(293.8, null),
     salt: Interval(0.29, 0.34),
     vitamins: Vitamins(
       b1: Quantity(Interval(0.03, 0.05), null),
@@ -26,14 +27,14 @@ Food getChickenEgg(bool will_be_cooked) {
       b6: Quantity(Interval(0.16, 0.19), null),
       b12: Quantity(Interval(0.00065, 0.0012), null),
       folate: Quantity(Interval.exact(0.047), null),
-      a: VitaminA(
-        retinol: Interval(0.139, 0.187),
-        beta_carotene: Interval.exact(0),
-      ),
+      a: Quantity.defaultAbsorption(Interval(0.139, 0.187), .retinol),
       c: Quantity.exact_value(0, null),
       d: Quantity.exact_value(0.002, null),
       e: Quantity(Interval(0.77, 1.47), null),
-      k: VitaminK(k1: Interval.exact(0.0003), k2: Interval.exact(0.0056)),
+      k: Quantity.add(
+        Quantity.defaultAbsorptionExact(0.0003, .k1),
+        Quantity.defaultAbsorptionExact(0.0056, .animalK2),
+      ),
     ),
     minerals: Minerals(
       calcium: Quantity(Interval(54.2, 92.8), null),
@@ -72,7 +73,7 @@ Food getChickenEgg(bool will_be_cooked) {
     proteins: Proteins(
       total: Quantity(
         Interval(11.8, 13.1),
-        will_be_cooked ? Interval(50, 60) : Interval.exact(90),
+        will_be_cooked ? Interval.exact(90) : Interval(50, 60),
       ),
     ),
   );

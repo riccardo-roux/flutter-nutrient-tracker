@@ -14,6 +14,30 @@ class Lipids {
 
   static const double CALORIES_PER_G = 9;
 
+  Map toJson() => {
+    "cholesterol": cholesterol,
+    "total": total,
+    "monounsaturated": monounsaturated,
+    "polyunsaturated": polyunsaturated,
+    "omega3": omega3,
+    "omega6": omega6,
+    "saturated": saturated,
+    "trans": trans,
+  };
+
+  factory Lipids.fromJson(Map map) {
+    return Lipids(
+      cholesterol: map["cholesterol"],
+      total: map["total"],
+      monounsaturated: map["monounsaturated"],
+      polyunsaturated: map["polyunsaturated"],
+      omega3: map["omega3"],
+      omega6: map["omega6"],
+      saturated: map["saturated"],
+      trans: map["trans"],
+    );
+  }
+
   Interval? cholesterol;
   Interval? total;
   Interval? monounsaturated;
@@ -61,6 +85,12 @@ class Omega3 {
   static const ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN = 0.21;
 
   static const ALA_TO_DHA_CONVERSION_POURCENTAGE = 0.001;
+
+  Map toJson() => {"EPA": EPA, "DHA": DHA, "ALA": ALA};
+
+  factory Omega3.fromJson(Map map) {
+    return Omega3(EPA: map["EPA"], DHA: map["DHA"], ALA: map["ALA"]);
+  }
 
   Interval? EPA;
   Interval? DHA;

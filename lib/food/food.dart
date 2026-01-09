@@ -14,6 +14,7 @@ class Food {
     this.water,
     this.total_kcal,
     this.salt,
+    this.choline,
     required this.vitamins,
     required this.minerals,
     required this.carbs,
@@ -28,8 +29,38 @@ class Food {
         lipids: Lipids(omega3: Omega3()),
         minerals: Minerals(),
         proteins: Proteins(),
-        vitamins: Vitamins(a: VitaminA(), k: VitaminK()),
+        vitamins: Vitamins(),
       );
+
+  Map toJson() => {
+    "mass": mass,
+    "price": price,
+    "water": water,
+    "total_kcal": total_kcal,
+    "salt": salt,
+    "choline": choline,
+    "vitamins": vitamins,
+    "minerals": minerals,
+    "carbs": carbs,
+    "lipids": lipids,
+    "proteins": proteins,
+  };
+
+  factory Food.fromJson(Map map) {
+    return Food(
+      mass: map["mass"],
+      price: map["price"],
+      water: map["water"],
+      total_kcal: map["total_kcal"],
+      salt: map["salt"],
+      choline: map["choline"],
+      vitamins: map["vitamins"],
+      minerals: map["minerals"],
+      carbs: map["carbs"],
+      lipids: map["lipids"],
+      proteins: map["proteins"],
+    );
+  }
 
   ///all the values are relative to that mass (in grams)
   double mass;
@@ -43,13 +74,16 @@ class Food {
   Interval? total_kcal;
   Interval? salt;
 
+  ///In mg
+  Quantity? choline;
+
   Vitamins vitamins;
   Minerals minerals;
   Carbs carbs;
   Lipids lipids;
   Proteins proteins;
 
-  Interval? get_kcal(double grams) {
+  Interval? get_kcal() {
     if (total_kcal != null) {
       return total_kcal;
     }
@@ -69,6 +103,7 @@ class Food {
       water: Interval.times_scalar(water, coef),
       total_kcal: Interval.times_scalar(total_kcal, coef),
       salt: Interval.times_scalar(salt, coef),
+      choline: Quantity.times_scalar(choline, coef),
       vitamins: vitamins.times_scalar(coef),
       minerals: minerals.times_scalar(coef),
       carbs: carbs.times_scalar(coef),
@@ -84,6 +119,7 @@ class Food {
       water: Interval.add(water, other.water),
       total_kcal: Interval.add(total_kcal, other.total_kcal),
       salt: Interval.add(salt, other.salt),
+      choline: Quantity.add(choline, other.choline),
       vitamins: vitamins.add(other.vitamins),
       minerals: minerals.add(other.minerals),
       carbs: carbs.add(other.carbs),

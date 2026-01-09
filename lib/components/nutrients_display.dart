@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/interval_widget.dart';
+import 'package:flutter_nutrient_tracker/components/quantity_widget.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
-import 'package:flutter_nutrient_tracker/screens/macronutrients_circle.dart';
+import 'package:flutter_nutrient_tracker/components/macronutrients_circle.dart';
 
 class NutrientsDisplay extends StatefulWidget {
   const NutrientsDisplay({super.key, required this.food});
@@ -32,13 +34,15 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
             fatProportion: fat_kcal!.average() / total_average_kcal,
           ),
         Text("${widget.food.mass}g"),
-        if (widget.food.price != null)
-          Text("${widget.food.price!.toString()}€"),
-        if (widget.food.water != null)
-          Text("Water : ${widget.food.water!.toString()} g"),
-        if (widget.food.total_kcal != null)
-          Text("${widget.food.total_kcal.toString()} kcal"),
-        if (widget.food.salt != null) Text("Salt : ${widget.food.salt}g"),
+        IntervalWidget(interval: widget.food.price, unit: "€"),
+        IntervalWidget(name: "Water", interval: widget.food.water, unit: "g"),
+        IntervalWidget(interval: widget.food.total_kcal, unit: "kcal"),
+        IntervalWidget(name: "Salt", interval: widget.food.salt, unit: "g"),
+        QuantityWidget(
+          name: "Choline",
+          quantity: widget.food.choline,
+          unit: "mg",
+        ),
       ],
     );
   }

@@ -1,3 +1,5 @@
+import 'package:flutter_nutrient_tracker/food/absorption.dart';
+
 class Quantity {
   const Quantity(this.value, this.absorption);
 
@@ -9,6 +11,18 @@ class Quantity {
 
   Quantity.exact(double value, double absorption)
     : this(Interval.exact(value), Interval.exact(absorption));
+
+  Quantity.defaultAbsorption(Interval value, AbsorptionData data)
+    : this(value, getDefaultAbsorption(data));
+
+  Quantity.defaultAbsorptionExact(double value, AbsorptionData data)
+    : this(Interval.exact(value), getDefaultAbsorption(data));
+
+  Map toJson() => {"value": value, "absorption": absorption};
+
+  factory Quantity.fromJson(Map map) {
+    return Quantity(map["value"], map["absorption"]);
+  }
 
   final Interval value;
 
@@ -43,6 +57,12 @@ class Interval {
   const Interval(this.min, this.max);
 
   const Interval.exact(double value) : this(value, value);
+
+  Map<String, double> toJson() => {"min": min, "max": max};
+
+  factory Interval.fromJson(Map map) {
+    return Interval(map["min"], map["max"]);
+  }
 
   final double min;
   final double max;
@@ -87,6 +107,7 @@ class Interval {
     return (min + max) / 2;
   }
 
+  @override
   String toString({int? precision}) {
     final min_string = min.toStringAsFixed(precision ?? 2);
     final max_string = max.toStringAsFixed(precision ?? 2);
