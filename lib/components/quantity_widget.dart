@@ -7,11 +7,13 @@ class QuantityWidget extends StatefulWidget {
     this.name,
     this.quantity,
     required this.unit,
+    this.rdiTarget,
   });
 
   final String? name;
   final Quantity? quantity;
   final String unit;
+  final Quantity? rdiTarget;
 
   @override
   State<QuantityWidget> createState() => _QuantityWidgetState();
@@ -25,6 +27,58 @@ class _QuantityWidgetState extends State<QuantityWidget> {
     Quantity new_quantity =
         widget.quantity ?? Quantity.exact_value(double.infinity, null, 0);
     String unit = widget.unit;
+
+    Text? rdiPercentageWidget;
+    Text? tulPercentageWidget;
+
+    if (widget.rdiTarget == null) {
+      rdiPercentageWidget = null;
+    } else if (widget.quantity == null) {
+      rdiPercentageWidget = Text(
+        "? % of the RDI",
+        style: TextStyle(color: Colors.grey),
+      );
+    } else {
+      final rdiPercentage = Interval.times_scalar(
+        widget.quantity!.value,
+        100 / widget.rdiTarget!.value.min,
+      )!;
+
+      final rdiMinColor = rdiPercentage.min >= 100 ? Colors.green : null;
+      final rdiMaxColor = rdiPercentage.max >= 100 ? Colors.green : null;
+
+      rdiPercentageWidget = Text.rich(
+        TextSpan(
+          children:
+              rdiPercentage.toTextSpans(
+                minColor: rdiMinColor,
+                maxColor: rdiMaxColor,
+              ) +
+              [TextSpan(text: " % of the RDI")],
+        ),
+      );
+
+      if (widget.rdiTarget!.value.max < double.infinity) {
+        final tulPercentage = Interval.times_scalar(
+          widget.quantity!.value,
+          100 / widget.rdiTarget!.value.max,
+        )!;
+
+        final tulMinColor = rdiPercentage.min >= 100 ? Colors.red : null;
+        final tulMaxColor = rdiPercentage.max >= 100 ? Colors.red : null;
+
+        tulPercentageWidget = Text.rich(
+          TextSpan(
+            children:
+                tulPercentage.toTextSpans(
+                  minColor: tulMinColor,
+                  maxColor: tulMaxColor,
+                ) +
+                [TextSpan(text: " % of the TUL")],
+          ),
+        );
+      }
+    }
 
     if (new_quantity.value.min < 1 && unit == "g") {
       new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
@@ -42,7 +96,7 @@ class _QuantityWidgetState extends State<QuantityWidget> {
     }
 
     if (widget.quantity == null) {
-      quantity_widget = Text("? $unit", style: TextStyle(color: Colors.red));
+      quantity_widget = Text("? $unit", style: TextStyle(color: Colors.grey));
     } else {
       quantity_widget = Text("${new_quantity.value.toString()} $unit");
     }
@@ -57,6 +111,10 @@ class _QuantityWidgetState extends State<QuantityWidget> {
           if (widget.name != null)
             Text(widget.name!, style: TextStyle(fontWeight: FontWeight.bold)),
           quantity_widget,
+
+          if (rdiPercentageWidget != null) rdiPercentageWidget,
+
+          if (tulPercentageWidget != null) tulPercentageWidget,
 
           if (new_quantity.absorbed() != null)
             Text(

@@ -104,26 +104,91 @@ class Vitamins {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Vitamins? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
       child: Column(
         children: [
           Text("Vitamins", style: Theme.of(context).textTheme.headlineMedium),
-          QuantityWidget(name: "Vitamin B1", quantity: b1, unit: "g"),
-          QuantityWidget(name: "Vitamin B2", quantity: b2, unit: "g"),
-          QuantityWidget(name: "Vitamin B3", quantity: b3, unit: "g"),
-          QuantityWidget(name: "Vitamin B5", quantity: b5, unit: "g"),
-          QuantityWidget(name: "Vitamin B6", quantity: b6, unit: "g"),
-          QuantityWidget(name: "Vitamin B7", quantity: b7, unit: "g"),
-          QuantityWidget(name: "Vitamin B12", quantity: b12, unit: "g"),
-          QuantityWidget(name: "Folate", quantity: folate, unit: "g"),
-          QuantityWidget(name: "Vitamin A", quantity: a, unit: "g"),
-          QuantityWidget(name: "Vitamin C", quantity: c, unit: "g"),
-          QuantityWidget(name: "Vitamin D", quantity: d, unit: "g"),
-          QuantityWidget(name: "Vitamin E", quantity: e, unit: "g"),
-          QuantityWidget(name: "Vitamin K", quantity: k, unit: "g"),
+          QuantityWidget(
+            name: "Vitamin B1",
+            quantity: b1,
+            unit: "g",
+            rdiTarget: rdi?.b1,
+          ),
+          QuantityWidget(
+            name: "Vitamin B2",
+            quantity: b2,
+            unit: "g",
+            rdiTarget: rdi?.b2,
+          ),
+          QuantityWidget(
+            name: "Vitamin B3",
+            quantity: b3,
+            unit: "g",
+            rdiTarget: rdi?.b3,
+          ),
+          QuantityWidget(
+            name: "Vitamin B5",
+            quantity: b5,
+            unit: "g",
+            rdiTarget: rdi?.b5,
+          ),
+          QuantityWidget(
+            name: "Vitamin B6",
+            quantity: b6,
+            unit: "g",
+            rdiTarget: rdi?.b6,
+          ),
+          QuantityWidget(
+            name: "Vitamin B7",
+            quantity: b7,
+            unit: "g",
+            rdiTarget: rdi?.b7,
+          ),
+          QuantityWidget(
+            name: "Vitamin B12",
+            quantity: b12,
+            unit: "g",
+            rdiTarget: rdi?.b12,
+          ),
+          QuantityWidget(
+            name: "Folate",
+            quantity: folate,
+            unit: "g",
+            rdiTarget: rdi?.folate,
+          ),
+          QuantityWidget(
+            name: "Vitamin A",
+            quantity: a,
+            unit: "g",
+            rdiTarget: rdi?.a,
+          ),
+          QuantityWidget(
+            name: "Vitamin C",
+            quantity: c,
+            unit: "g",
+            rdiTarget: rdi?.c,
+          ),
+          QuantityWidget(
+            name: "Vitamin D",
+            quantity: d,
+            unit: "g",
+            rdiTarget: rdi?.d,
+          ),
+          QuantityWidget(
+            name: "Vitamin E",
+            quantity: e,
+            unit: "g",
+            rdiTarget: rdi?.e,
+          ),
+          QuantityWidget(
+            name: "Vitamin K",
+            quantity: k,
+            unit: "g",
+            rdiTarget: rdi?.k,
+          ),
         ],
       ),
     );

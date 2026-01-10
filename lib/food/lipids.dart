@@ -81,7 +81,7 @@ class Lipids {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Lipids? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
@@ -100,7 +100,7 @@ class Lipids {
             interval: polyunsaturated,
             unit: "g",
           ),
-          omega3.getWidget(context),
+          omega3.getWidget(context, rdi?.omega3),
           IntervalWidget(name: "Omega-6", interval: omega6, unit: "g"),
           IntervalWidget(name: "Saturated fat", interval: saturated, unit: "g"),
           IntervalWidget(name: "Trans fat", interval: trans, unit: "g"),
@@ -165,15 +165,30 @@ class Omega3 {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Omega3? rdi) {
     return Container(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Column(
         children: [
           Text("Omega-3", style: Theme.of(context).textTheme.headlineSmall),
-          IntervalWidget(name: "EPA", interval: EPA, unit: "g"),
-          IntervalWidget(name: "DHA", interval: DHA, unit: "g"),
-          IntervalWidget(name: "ALA", interval: ALA, unit: "g"),
+          IntervalWidget(
+            name: "EPA",
+            interval: EPA,
+            unit: "g",
+            rdiTarget: rdi?.EPA,
+          ),
+          IntervalWidget(
+            name: "DHA",
+            interval: DHA,
+            unit: "g",
+            rdiTarget: rdi?.DHA,
+          ),
+          IntervalWidget(
+            name: "ALA",
+            interval: ALA,
+            unit: "g",
+            rdiTarget: rdi?.ALA,
+          ),
         ],
       ),
     );

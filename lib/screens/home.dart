@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/foods.dart';
+import 'package:flutter_nutrient_tracker/food/rdi.dart';
 import 'package:flutter_nutrient_tracker/screens/add_foods.dart';
 import 'package:flutter_nutrient_tracker/components/nutrients_display.dart';
+import 'package:flutter_nutrient_tracker/screens/set_rdi.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   List<FoodWithName> addedFoods = List.empty(growable: true);
+  RDI? rdi;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +88,23 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             icon: Icon(Icons.delete, color: Colors.red),
           ),
+
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SetRDIScreen(
+                    setNewRDI: (newRDI) => setState(() {
+                      rdi = newRDI;
+                    }),
+                    oldRDI: rdi,
+                  ),
+                ),
+              );
+            },
+            icon: Icon(Icons.my_location_sharp),
+          ),
         ],
       ),
       body: ListView.builder(
@@ -99,36 +119,56 @@ class _HomeScreenState extends State<HomeScreen> {
 
             return Container(
               margin: EdgeInsets.only(top: 10),
-              child: NutrientsDisplay(food: total),
+              child: NutrientsDisplay(food: total, rdi: rdi),
             );
           }
 
-          return SizedBox(
-            width: double.infinity,
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Column(
-                      children: [
-                        Text(
-                          addedFoods[index].name,
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        Text("${addedFoods[index].food.mass}g"),
-                      ],
-                    ),
-                    IconButton(
-                      onPressed: () =>
-                          setState(() => addedFoods.removeAt(index)),
-                      icon: Icon(Icons.delete, color: Colors.red),
-                    ),
-                  ],
-                ),
+          final foodName = addedFoods[index].name;
+          final foodData = addedFoods[index].food;
 
-                Divider(),
-              ],
+          return GestureDetector(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => AddFoodsScreen(
+                  addFood: (food) {
+                    setState(() {
+                      addedFoods[index] = food;
+                    });
+                  },
+                  oldFoodName: foodName,
+                  oldFoodQuantity: foodData.mass,
+                  rdi: rdi,
+                ),
+              ),
+            ),
+            child: SizedBox(
+              width: double.infinity,
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Column(
+                        children: [
+                          Text(
+                            foodName,
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          Text("${foodData.mass}g"),
+                        ],
+                      ),
+                      IconButton(
+                        onPressed: () =>
+                            setState(() => addedFoods.removeAt(index)),
+                        icon: Icon(Icons.delete, color: Colors.red),
+                      ),
+                    ],
+                  ),
+
+                  Divider(),
+                ],
+              ),
             ),
           );
         },
@@ -145,6 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     addedFoods.add(food);
                   });
                 },
+                rdi: rdi,
               ),
             ),
           );

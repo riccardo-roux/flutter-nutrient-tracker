@@ -74,7 +74,7 @@ class Carbs {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Carbs? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
@@ -85,7 +85,12 @@ class Carbs {
             style: Theme.of(context).textTheme.headlineMedium,
           ),
           IntervalWidget(name: "Total", interval: total, unit: "g"),
-          IntervalWidget(name: "Fibers", interval: fibers, unit: "g"),
+          IntervalWidget(
+            name: "Fibers",
+            interval: fibers,
+            unit: "g",
+            rdiTarget: rdi?.fibers,
+          ),
           IntervalWidget(name: "Net carbs", interval: net, unit: "g"),
           IntervalWidget(name: "Starch", interval: starch, unit: "g"),
           sugars.getWidget(context),

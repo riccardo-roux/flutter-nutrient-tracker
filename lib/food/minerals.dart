@@ -101,25 +101,85 @@ class Minerals {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Minerals? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
       child: Column(
         children: [
           Text("Minerals", style: Theme.of(context).textTheme.headlineMedium),
-          QuantityWidget(name: "Calcium", quantity: calcium, unit: "g"),
-          QuantityWidget(name: "Chromium", quantity: chromium, unit: "g"),
-          QuantityWidget(name: "Copper", quantity: copper, unit: "g"),
-          QuantityWidget(name: "Iron", quantity: iron, unit: "g"),
-          QuantityWidget(name: "Iodine", quantity: iodine, unit: "g"),
-          QuantityWidget(name: "Magnesium", quantity: magnesium, unit: "g"),
-          QuantityWidget(name: "Manganese", quantity: manganese, unit: "g"),
-          QuantityWidget(name: "Phosphorus", quantity: phosphorus, unit: "g"),
-          QuantityWidget(name: "Potassium", quantity: potassium, unit: "g"),
-          QuantityWidget(name: "Selenium", quantity: selenium, unit: "g"),
-          QuantityWidget(name: "Sodium", quantity: sodium, unit: "g"),
-          QuantityWidget(name: "Zinc", quantity: zinc, unit: "g"),
+          QuantityWidget(
+            name: "Calcium",
+            quantity: calcium,
+            unit: "g",
+            rdiTarget: rdi?.calcium,
+          ),
+          QuantityWidget(
+            name: "Chromium",
+            quantity: chromium,
+            unit: "g",
+            rdiTarget: rdi?.chromium,
+          ),
+          QuantityWidget(
+            name: "Copper",
+            quantity: copper,
+            unit: "g",
+            rdiTarget: rdi?.copper,
+          ),
+          QuantityWidget(
+            name: "Iron",
+            quantity: iron,
+            unit: "g",
+            rdiTarget: rdi?.iron,
+          ),
+          QuantityWidget(
+            name: "Iodine",
+            quantity: iodine,
+            unit: "g",
+            rdiTarget: rdi?.iodine,
+          ),
+          QuantityWidget(
+            name: "Magnesium",
+            quantity: magnesium,
+            unit: "g",
+            rdiTarget: rdi?.magnesium,
+          ),
+          QuantityWidget(
+            name: "Manganese",
+            quantity: manganese,
+            unit: "g",
+            rdiTarget: rdi?.manganese,
+          ),
+          QuantityWidget(
+            name: "Phosphorus",
+            quantity: phosphorus,
+            unit: "g",
+            rdiTarget: rdi?.phosphorus,
+          ),
+          QuantityWidget(
+            name: "Potassium",
+            quantity: potassium,
+            unit: "g",
+            rdiTarget: rdi?.potassium,
+          ),
+          QuantityWidget(
+            name: "Selenium",
+            quantity: selenium,
+            unit: "g",
+            rdiTarget: rdi?.selenium,
+          ),
+          QuantityWidget(
+            name: "Sodium",
+            quantity: sodium,
+            unit: "g",
+            rdiTarget: rdi?.sodium,
+          ),
+          QuantityWidget(
+            name: "Zinc",
+            quantity: zinc,
+            unit: "g",
+            rdiTarget: rdi?.zinc,
+          ),
         ],
       ),
     );

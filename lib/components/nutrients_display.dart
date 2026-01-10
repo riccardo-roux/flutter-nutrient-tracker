@@ -3,11 +3,14 @@ import 'package:flutter_nutrient_tracker/components/interval_widget.dart';
 import 'package:flutter_nutrient_tracker/components/quantity_widget.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/components/macronutrients_circle.dart';
+import 'package:flutter_nutrient_tracker/food/rdi.dart';
 
 class NutrientsDisplay extends StatefulWidget {
-  const NutrientsDisplay({super.key, required this.food});
+  const NutrientsDisplay({super.key, required this.food, required this.rdi});
 
   final Food food;
+
+  final RDI? rdi;
 
   @override
   State<NutrientsDisplay> createState() => _NutrientsDisplayState();
@@ -24,6 +27,8 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
         protein_kcal != null && net_carbs_kcal != null && fat_kcal != null
         ? protein_kcal.average() + net_carbs_kcal.average() + fat_kcal.average()
         : null;
+
+    final rdi = widget.rdi?.getRDI();
 
     return Column(
       children: [
@@ -42,13 +47,14 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
           name: "Choline",
           quantity: widget.food.choline,
           unit: "g",
+          rdiTarget: rdi?.choline,
         ),
 
-        widget.food.vitamins.getWidget(context),
-        widget.food.minerals.getWidget(context),
-        widget.food.carbs.getWidget(context),
-        widget.food.lipids.getWidget(context),
-        widget.food.proteins.getWidget(context),
+        widget.food.vitamins.getWidget(context, rdi?.vitamins),
+        widget.food.minerals.getWidget(context, rdi?.minerals),
+        widget.food.carbs.getWidget(context, rdi?.carbs),
+        widget.food.lipids.getWidget(context, rdi?.lipids),
+        widget.food.proteins.getWidget(context, rdi?.proteins),
       ],
     );
   }

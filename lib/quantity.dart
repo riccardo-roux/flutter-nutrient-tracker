@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_nutrient_tracker/food/absorption.dart';
 
 class Quantity {
@@ -130,5 +131,35 @@ class Interval {
     }
 
     return "$min_string - $max_string";
+  }
+
+  List<TextSpan> toTextSpans({
+    int? precision,
+    Color? minColor,
+    Color? maxColor,
+  }) {
+    final min_string = min.toStringAsFixed(precision ?? 2);
+    final max_string = max.toStringAsFixed(precision ?? 2);
+
+    if (min_string == max_string) {
+      return [
+        TextSpan(
+          text: min_string,
+          style: TextStyle(color: minColor),
+        ),
+      ];
+    }
+
+    final min_part = TextSpan(
+      text: min_string,
+      style: TextStyle(color: minColor),
+    );
+
+    final max_part = TextSpan(
+      text: max_string,
+      style: TextStyle(color: maxColor),
+    );
+
+    return [min_part, TextSpan(text: " - "), max_part];
   }
 }

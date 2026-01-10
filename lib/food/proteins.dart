@@ -105,29 +105,85 @@ class Proteins {
     );
   }
 
-  Widget getWidget(BuildContext context) {
+  Widget getWidget(BuildContext context, Proteins? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
       child: Column(
         children: [
           Text("Proteins", style: Theme.of(context).textTheme.headlineMedium),
-          QuantityWidget(name: "Total", quantity: total, unit: "g"),
-          IntervalWidget(name: "Cystine", interval: cystine, unit: "g"),
-          IntervalWidget(name: "Histidine", interval: histidine, unit: "g"),
-          IntervalWidget(name: "Isoleucine", interval: isoleucine, unit: "g"),
-          IntervalWidget(name: "Leucine", interval: leucine, unit: "g"),
-          IntervalWidget(name: "Lysine", interval: lysine, unit: "g"),
-          IntervalWidget(name: "Methionine", interval: methionine, unit: "g"),
+          QuantityWidget(
+            name: "Total",
+            quantity: total,
+            unit: "g",
+            rdiTarget: rdi?.total,
+          ),
+          IntervalWidget(
+            name: "Cystine",
+            interval: cystine,
+            unit: "g",
+            rdiTarget: rdi?.cystine,
+          ),
+          IntervalWidget(
+            name: "Histidine",
+            interval: histidine,
+            unit: "g",
+            rdiTarget: rdi?.histidine,
+          ),
+          IntervalWidget(
+            name: "Isoleucine",
+            interval: isoleucine,
+            unit: "g",
+            rdiTarget: rdi?.isoleucine,
+          ),
+          IntervalWidget(
+            name: "Leucine",
+            interval: leucine,
+            unit: "g",
+            rdiTarget: rdi?.leucine,
+          ),
+          IntervalWidget(
+            name: "Lysine",
+            interval: lysine,
+            unit: "g",
+            rdiTarget: rdi?.lysine,
+          ),
+          IntervalWidget(
+            name: "Methionine",
+            interval: methionine,
+            unit: "g",
+            rdiTarget: rdi?.methionine,
+          ),
           IntervalWidget(
             name: "Phenylalanine",
             interval: phenylalanine,
             unit: "g",
+            rdiTarget: rdi?.phenylalanine,
           ),
-          IntervalWidget(name: "Threonine", interval: threonine, unit: "g"),
-          IntervalWidget(name: "Tryptophan", interval: tryptophan, unit: "g"),
-          IntervalWidget(name: "Tyrosine", interval: tyrosine, unit: "g"),
-          IntervalWidget(name: "Valine", interval: valine, unit: "g"),
+          IntervalWidget(
+            name: "Threonine",
+            interval: threonine,
+            unit: "g",
+            rdiTarget: rdi?.threonine,
+          ),
+          IntervalWidget(
+            name: "Tryptophan",
+            interval: tryptophan,
+            unit: "g",
+            rdiTarget: rdi?.tryptophan,
+          ),
+          IntervalWidget(
+            name: "Tyrosine",
+            interval: tyrosine,
+            unit: "g",
+            rdiTarget: rdi?.tyrosine,
+          ),
+          IntervalWidget(
+            name: "Valine",
+            interval: valine,
+            unit: "g",
+            rdiTarget: rdi?.valine,
+          ),
         ],
       ),
     );

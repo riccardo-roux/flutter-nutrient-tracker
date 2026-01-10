@@ -2,11 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/foods.dart';
 import 'package:flutter_nutrient_tracker/components/nutrients_display.dart';
+import 'package:flutter_nutrient_tracker/food/rdi.dart';
 
 class AddFoodsScreen extends StatefulWidget {
-  const AddFoodsScreen({super.key, required this.addFood});
+  const AddFoodsScreen({
+    super.key,
+    required this.addFood,
+    this.oldFoodName,
+    this.oldFoodQuantity,
+    this.rdi,
+  });
 
   final void Function(FoodWithName food) addFood;
+
+  final String? oldFoodName;
+  final double? oldFoodQuantity;
+  final RDI? rdi;
 
   @override
   State<AddFoodsScreen> createState() => _AddFoodsScreenState();
@@ -15,10 +26,16 @@ class AddFoodsScreen extends StatefulWidget {
 class _AddFoodsScreenState extends State<AddFoodsScreen> {
   String? selectedFoodId;
 
-  TextEditingController quantityController = TextEditingController(text: "12");
+  TextEditingController quantityController = TextEditingController();
 
   @override
   void initState() {
+    setState(() {
+      selectedFoodId = widget.oldFoodName;
+      if (widget.oldFoodQuantity != null) {
+        quantityController.text = widget.oldFoodQuantity.toString();
+      }
+    });
     quantityController.addListener(() {
       setState(() {});
     });
@@ -70,6 +87,9 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
                         child: TextField(
                           controller: quantityController,
                           decoration: InputDecoration(hint: Text("Quantity")),
+                          keyboardType: TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
                         ),
                       ),
                       Text("g"),
@@ -83,6 +103,7 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
                       food: foods[selectedFoodId]!.for_mass(
                         double.tryParse(quantityController.text) ?? 0,
                       ),
+                      rdi: widget.rdi,
                     );
                   }
                 }

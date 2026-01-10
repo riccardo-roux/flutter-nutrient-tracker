@@ -8,11 +8,13 @@ class IntervalWidget extends StatefulWidget {
     this.name,
     this.interval,
     required this.unit,
+    this.rdiTarget,
   });
 
   final String? name;
   final Interval? interval;
   final String unit;
+  final Interval? rdiTarget;
 
   @override
   State<IntervalWidget> createState() => _IntervalWidgetState();
@@ -27,6 +29,9 @@ class _IntervalWidgetState extends State<IntervalWidget> {
           ? null
           : Quantity(widget.interval!, null),
       unit: widget.unit,
+      rdiTarget: widget.rdiTarget == null
+          ? null
+          : Quantity(widget.rdiTarget!, null),
     );
   }
 }
