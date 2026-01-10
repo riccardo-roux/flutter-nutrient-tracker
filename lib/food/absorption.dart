@@ -45,7 +45,7 @@ enum AbsorptionData {
 Interval getDefaultAbsorption(AbsorptionData data) {
   switch (data) {
     case .retinol:
-      return Interval.exact(0.8, 0);
+      return Interval.exact(0.8);
     case .betaCarotene:
       return Interval(0.1, 0.9);
     case .hemeIron:

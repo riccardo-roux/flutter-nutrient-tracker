@@ -40,6 +40,7 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
             onChanged: (newValue) {
               setState(() => genderData = newValue);
             },
+            //TODO find a way to make it work without hard-coding the height
             child: SizedBox(
               height: 100,
               child: ListView.builder(
@@ -64,6 +65,7 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
                       break;
                   }
 
+                  //TODO find a way to make it work without hard-coding the width
                   return SizedBox(
                     width: 300,
                     child: RadioListTile(

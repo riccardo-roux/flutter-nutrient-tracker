@@ -44,19 +44,21 @@ class _QuantityWidgetState extends State<QuantityWidget> {
         100 / widget.rdiTarget!.value.min,
       )!;
 
-      final rdiMinColor = rdiPercentage.min >= 100 ? Colors.green : null;
-      final rdiMaxColor = rdiPercentage.max >= 100 ? Colors.green : null;
+      if (widget.rdiTarget!.value.min > 0) {
+        final rdiMinColor = rdiPercentage.min >= 100 ? Colors.green : null;
+        final rdiMaxColor = rdiPercentage.max >= 100 ? Colors.green : null;
 
-      rdiPercentageWidget = Text.rich(
-        TextSpan(
-          children:
-              rdiPercentage.toTextSpans(
-                minColor: rdiMinColor,
-                maxColor: rdiMaxColor,
-              ) +
-              [TextSpan(text: " % of the RDI")],
-        ),
-      );
+        rdiPercentageWidget = Text.rich(
+          TextSpan(
+            children:
+                rdiPercentage.toTextSpans(
+                  minColor: rdiMinColor,
+                  maxColor: rdiMaxColor,
+                ) +
+                [TextSpan(text: " % of the RDI")],
+          ),
+        );
+      }
 
       if (widget.rdiTarget!.value.max < double.infinity) {
         final tulPercentage = Interval.times_scalar(
@@ -64,8 +66,8 @@ class _QuantityWidgetState extends State<QuantityWidget> {
           100 / widget.rdiTarget!.value.max,
         )!;
 
-        final tulMinColor = rdiPercentage.min >= 100 ? Colors.red : null;
-        final tulMaxColor = rdiPercentage.max >= 100 ? Colors.red : null;
+        final tulMinColor = tulPercentage.min >= 100 ? Colors.red : null;
+        final tulMaxColor = tulPercentage.max >= 100 ? Colors.red : null;
 
         tulPercentageWidget = Text.rich(
           TextSpan(
@@ -80,15 +82,15 @@ class _QuantityWidgetState extends State<QuantityWidget> {
       }
     }
 
-    if (new_quantity.value.min < 1 && unit == "g") {
+    if (new_quantity.value.max < 1 && unit == "g") {
       new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
       unit = "mg";
 
-      if (new_quantity.value.min < 1) {
+      if (new_quantity.value.max < 1) {
         new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
         unit = "μg";
 
-        if (new_quantity.value.min < 1) {
+        if (new_quantity.value.max < 1) {
           new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
           unit = "ng";
         }

@@ -81,7 +81,7 @@ class Lipids {
     );
   }
 
-  Widget getWidget(BuildContext context, Lipids? rdi) {
+  Widget getWidget(BuildContext context, bool isMale, Lipids? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
@@ -100,8 +100,14 @@ class Lipids {
             interval: polyunsaturated,
             unit: "g",
           ),
-          omega3.getWidget(context, rdi?.omega3),
+          omega3.getWidget(context, isMale, rdi?.omega3),
           IntervalWidget(name: "Omega-6", interval: omega6, unit: "g"),
+          IntervalWidget(
+            name: "Omega-6/Omega-3 (EPA/DHA equivalent)",
+            interval: Interval.div(omega6, omega3.getEquivalentEPA_DHA(isMale)),
+            unit: "",
+            rdiTarget: Interval(0, 5),
+          ),
           IntervalWidget(name: "Saturated fat", interval: saturated, unit: "g"),
           IntervalWidget(name: "Trans fat", interval: trans, unit: "g"),
         ],
@@ -150,6 +156,10 @@ class Omega3 {
     );
   }
 
+  Interval? getEquivalentEPA_DHA(bool isMale) {
+    return Interval.add(get_equivalent_EPA(isMale), get_equivalent_DHA());
+  }
+
   Interval? get_equivalent_DHA() {
     return Interval.add(
       DHA,
@@ -165,7 +175,7 @@ class Omega3 {
     );
   }
 
-  Widget getWidget(BuildContext context, Omega3? rdi) {
+  Widget getWidget(BuildContext context, bool isMale, Omega3? rdi) {
     return Container(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Column(
@@ -188,6 +198,16 @@ class Omega3 {
             interval: ALA,
             unit: "g",
             rdiTarget: rdi?.ALA,
+          ),
+          IntervalWidget(
+            name: "Full EPA equivalent (EPA+ALA)",
+            interval: get_equivalent_EPA(isMale),
+            unit: "g",
+          ),
+          IntervalWidget(
+            name: "Full DHA equivalent (DHA+ALA)",
+            interval: get_equivalent_DHA(),
+            unit: "g",
           ),
         ],
       ),

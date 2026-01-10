@@ -6,7 +6,13 @@ import 'package:flutter_nutrient_tracker/food/absorption.dart';
 class Quantity {
   const Quantity(this.value, this.absorption);
 
-  Quantity.exact_value(double value, Interval? absorption, int powerOfTen)
+  static Quantity? optional(Interval? value, Interval? absorption) {
+    if (value == null) return null;
+
+    return Quantity(value, absorption);
+  }
+
+  Quantity.exact_value(double value, Interval? absorption, [int powerOfTen = 0])
     : this(Interval.exact(value, powerOfTen), absorption);
 
   Quantity.exact_absorption(Interval value, double absorption, int powerOfTen)
@@ -34,8 +40,6 @@ class Quantity {
   }
 
   final Interval value;
-
-  ///in %
   final Interval? absorption;
 
   Interval raw() {
@@ -69,7 +73,7 @@ class Interval {
   Interval.withPowerOfTen(double min, double max, int powerOfTen)
     : this(min * pow(10, powerOfTen), max * pow(10, powerOfTen));
 
-  Interval.exact(double value, int powerOfTen)
+  Interval.exact(double value, [int powerOfTen = 0])
     : this(value * pow(10, powerOfTen), value * pow(10, powerOfTen));
 
   Map<String, double> toJson() => {"min": min, "max": max};

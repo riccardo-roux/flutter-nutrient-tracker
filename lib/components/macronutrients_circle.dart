@@ -21,15 +21,39 @@ class MacronutrientsCircle extends StatefulWidget {
 class _MacronutrientsCircleState extends State<MacronutrientsCircle> {
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      size: Size(200, 200),
-      painter: MacronutrientsCirclePainter(
-        proportions: [
-          widget.proteinProportion,
-          widget.netCarbsProportion,
-          widget.fatProportion,
-        ],
-      ),
+    return Row(
+      children: [
+        Expanded(
+          child: CustomPaint(
+            size: Size(200, 200),
+            painter: MacronutrientsCirclePainter(
+              proportions: [
+                widget.proteinProportion,
+                widget.netCarbsProportion,
+                widget.fatProportion,
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          child: Column(
+            children: [
+              Text(
+                "Proteins : ${(widget.proteinProportion * 100).toStringAsFixed(2)}%",
+                style: TextStyle(color: Colors.green),
+              ),
+              Text(
+                "Net carbs : ${(widget.netCarbsProportion * 100).toStringAsFixed(2)}%",
+                style: TextStyle(color: Colors.blue),
+              ),
+              Text(
+                "Fat : ${(widget.fatProportion * 100).toStringAsFixed(2)}%",
+                style: TextStyle(color: Colors.red),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
