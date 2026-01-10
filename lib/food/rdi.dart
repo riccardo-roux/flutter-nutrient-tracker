@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:flutter_nutrient_tracker/food/absorption.dart';
 import 'package:flutter_nutrient_tracker/food/carbs.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/lipids.dart';
@@ -9,583 +12,150 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 
 enum GenderData { male, female, pregnantFemale, lactatingFemale }
 
+const CHOLINE = RDIAndTULTable(
+  RDITable(
+    [125, 150, 200, 250],
+    [375, 550, 550, 550, 550, 550],
+    [375, 400, 425, 425, 425, 425],
+    [450, 450, 450],
+    [550, 550, 550],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 1, 1],
+    [2, 3, 3.5, 3.5, 3.5, 3.5],
+    [2, 3, 3.5, 3.5, 3.5, 3.5],
+    [3, 3.5, 3.5],
+    [3, 3.5, 3.5],
+    -3,
+  ),
+);
+
+const VITAMIN_A = RDIAndTULTable(
+  RDITable(
+    [400, 500, 300, 400],
+    [600, 900, 900, 900, 900, 900],
+    [600, 700, 700, 700, 700, 700],
+    [750, 770, 770],
+    [1200, 1300, 1300],
+    -6,
+  ),
+  RDITable(
+    [600, 600, 600, 900],
+    [1700, 2800, 3000, 3000, 3000, 3000],
+    [1700, 2800, 3000, 3000, 3000, 3000],
+    [2800, 3000, 3000],
+    [2800, 3000, 3000],
+    -6,
+  ),
+);
+
+const VITAMIN_C = RDIAndTULTable(
+  RDITable(
+    [40, 50, 15, 25],
+    [45, 75, 90, 90, 90, 90],
+    [45, 65, 75, 75, 75, 75],
+    [80, 85, 85],
+    [1200, 1300, 1300],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 400, 650],
+    [1200, 1800, 2000, 2000, 2000, 2000],
+    [1200, 1800, 2000, 2000, 2000, 2000],
+    [1800, 2000, 2000],
+    [1800, 2000, 2000],
+    -3,
+  ),
+);
+
+const VITAMIN_D = RDIAndTULTable(
+  RDITable(
+    [10, 10, 15, 15],
+    [15, 15, 15, 15, 15, 20],
+    [15, 15, 15, 15, 15, 20],
+    [15, 15, 15],
+    [15, 15, 15],
+    -6,
+  ),
+  RDITable(
+    [25, 38, 63, 75],
+    [100, 100, 100, 100, 100, 100],
+    [100, 100, 100, 100, 100, 100],
+    [100, 100, 100],
+    [100, 100, 100],
+    -6,
+  ),
+);
+
+const VITAMIN_E = RDIAndTULTable(
+  RDITable(
+    [4, 5, 6, 7],
+    [11, 15, 15, 15, 15, 15],
+    [11, 15, 15, 15, 15, 15],
+    [15, 15, 15],
+    [19, 19, 19],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 200, 300],
+    [600, 800, 1000, 1000, 1000, 1000],
+    [600, 800, 1000, 1000, 1000, 1000],
+    [800, 1000, 1000],
+    [800, 1000, 1000],
+    -3,
+  ),
+);
+
+final VITAMIN_K = RDIAndTULTable(
+  RDITable(
+    [2, 2.5, 30, 55],
+    [60, 75, 120, 120, 120, 120],
+    [60, 75, 90, 90, 90, 90],
+    [75, 90, 90],
+    [75, 90, 90],
+    -6,
+  ),
+  RDITable.noLimit(),
+);
+
+final B1 = RDIAndTULTable(
+  RDITable(
+    [0.2, 0.3, 0.5, 0.6],
+    [0.9, 1.2, 1.2, 1.2, 1.2, 1.2],
+    [0.9, 1, 1.1, 1.1, 1.1, 1.1],
+    [1.4, 1.4, 1.4],
+    [1.4, 1.4, 1.4],
+    -3,
+  ),
+  RDITable.noLimit(),
+);
+
+const CALCIUM = RDIAndTULTable(
+  RDITable(
+    [200, 260, 700, 1000],
+    [1300, 1300, 1000, 1000, 1000, 1200],
+    [1300, 1300, 1000, 1000, 1200, 1200],
+    [1300, 1000, 1000],
+    [1300, 1000, 1000],
+    -3,
+  ),
+  RDITable(
+    [1000, 1500, 2500, 2500],
+    [3000, 3000, 2500, 2500, 2000, 2000],
+    [3000, 3000, 2500, 2500, 2000, 2000],
+    [3000, 2500, 2500],
+    [3000, 2500, 2500],
+    -3,
+  ),
+);
+
 class RDI {
   const RDI(this.age, this.genderData);
 
   ///in years
   final double age;
   final GenderData genderData;
-
-  double getCholineRDIMin_mg() {
-    switch (age) {
-      case < 0.5:
-        return 125;
-      case < 1:
-        return 150;
-      case < 4:
-        return 200;
-      case < 9:
-        return 250;
-      case < 14:
-        return 375;
-    }
-
-    if (genderData == GenderData.male ||
-        genderData == GenderData.lactatingFemale) {
-      return 550;
-    }
-
-    if (genderData == GenderData.pregnantFemale) {
-      return 450;
-    }
-
-    switch (age) {
-      case < 19:
-        return 400;
-      default:
-        return 425;
-    }
-  }
-
-  double getCholineRDIMax_mg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 9:
-        return 1000;
-      case < 14:
-        return 2000;
-      case < 19:
-        return 3000;
-      default:
-        return 3500;
-    }
-  }
-
-  double getA_RDIMin_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 400;
-      case < 1:
-        return 500;
-      case < 4:
-        return 300;
-      case < 9:
-        return 400;
-      case < 14:
-        return 600;
-    }
-
-    switch (genderData) {
-      case .male:
-        return 900;
-      case .female:
-        return 700;
-      case .pregnantFemale:
-        return age < 19 ? 750 : 770;
-      case .lactatingFemale:
-        return age < 19 ? 1200 : 1300;
-    }
-  }
-
-  double getA_RDIMax_mcg() {
-    switch (age) {
-      case < 4:
-        return 600;
-      case < 9:
-        return 900;
-      case < 14:
-        return 1700;
-      case < 19:
-        return 2800;
-      default:
-        return 3000;
-    }
-  }
-
-  double getCMin_RDI_mg() {
-    switch (age) {
-      case < 0.5:
-        return 40;
-      case < 1:
-        return 50;
-      case < 4:
-        return 15;
-      case < 9:
-        return 25;
-      case < 14:
-        return 45;
-      case < 19:
-        switch (genderData) {
-          case .male:
-            return 75;
-          case .female:
-            return 65;
-          case .pregnantFemale:
-            return 80;
-          case .lactatingFemale:
-            return 115;
-        }
-    }
-
-    switch (genderData) {
-      case .male:
-        return 90;
-      case .female:
-        return 75;
-      case .pregnantFemale:
-        return 85;
-      case .lactatingFemale:
-        return 120;
-    }
-  }
-
-  double getCMax_RDI_mg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 4:
-        return 400;
-      case < 9:
-        return 650;
-      case < 14:
-        return 1200;
-      case < 19:
-        return 1800;
-      default:
-        return 2000;
-    }
-  }
-
-  double getDMin_RDI_mcg() {
-    switch (age) {
-      case < 1:
-        return 10;
-      case < 70:
-        return 15;
-      default:
-        return 20;
-    }
-  }
-
-  double getDMax_RDI_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 25;
-      case < 1:
-        return 38;
-      case < 4:
-        return 63;
-      case < 9:
-        return 75;
-      default:
-        return 100;
-    }
-  }
-
-  double getE_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 4;
-      case < 1:
-        return 5;
-      case < 4:
-        return 6;
-      case < 9:
-        return 7;
-      case < 14:
-        return 11;
-      default:
-        return genderData == GenderData.lactatingFemale ? 19 : 15;
-    }
-  }
-
-  double getE_Max_mg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 4:
-        return 200;
-      case < 9:
-        return 300;
-      case < 14:
-        return 600;
-      case < 19:
-        return 800;
-      default:
-        return 1000;
-    }
-  }
-
-  double getK_Min_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 2;
-      case < 1:
-        return 2.5;
-      case < 4:
-        return 30;
-      case < 9:
-        return 55;
-      case < 14:
-        return 60;
-      case < 19:
-        return 75;
-      default:
-        switch (genderData) {
-          case .male:
-            return 120;
-          case .female || .pregnantFemale || .lactatingFemale:
-            return 90;
-        }
-    }
-  }
-
-  double getB1_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 0.2;
-      case < 1:
-        return 0.3;
-      case < 4:
-        return 0.5;
-      case < 9:
-        return 0.6;
-      case < 14:
-        return 0.9;
-      default:
-        switch (genderData) {
-          case .male:
-            return 1.2;
-          case .female:
-            return age < 19 ? 1 : 1.1;
-          case .pregnantFemale || .lactatingFemale:
-            return 1.4;
-        }
-    }
-  }
-
-  double getB2_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 0.3;
-      case < 1:
-        return 0.4;
-      case < 4:
-        return 0.5;
-      case < 9:
-        return 0.6;
-      case < 14:
-        return 0.9;
-      default:
-        switch (genderData) {
-          case .male:
-            return 1.3;
-          case .female:
-            return age < 19 ? 1 : 1.1;
-          case .pregnantFemale:
-            return 1.4;
-          case .lactatingFemale:
-            return 1.6;
-        }
-    }
-  }
-
-  double getB3_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 2;
-      case < 1:
-        return 4;
-      case < 4:
-        return 6;
-      case < 9:
-        return 8;
-      case < 14:
-        return 12;
-    }
-
-    switch (genderData) {
-      case .male:
-        return 16;
-      case .female:
-        return 14;
-      case .pregnantFemale:
-        return 18;
-      case .lactatingFemale:
-        return 17;
-    }
-  }
-
-  double getB3_Max_mg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 4:
-        return 10;
-      case < 9:
-        return 15;
-      case < 14:
-        return 20;
-      case < 19:
-        return 30;
-      default:
-        return 35;
-    }
-  }
-
-  double getB6_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 0.1;
-      case < 1:
-        return 0.3;
-      case < 4:
-        return 0.5;
-      case < 9:
-        return 0.6;
-      case < 14:
-        return 1;
-    }
-
-    switch (genderData) {
-      case .male:
-        if (age < 51) {
-          return 1.3;
-        }
-        return 1.7;
-      case .female:
-        switch (age) {
-          case < 19:
-            return 1.2;
-          case < 51:
-            return 1.3;
-          default:
-            return 1.5;
-        }
-      case .pregnantFemale:
-        return 1.9;
-      case .lactatingFemale:
-        return 2;
-    }
-  }
-
-  double getB6_Max_mg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 4:
-        return 30;
-      case < 9:
-        return 40;
-      case < 14:
-        return 60;
-      case < 19:
-        return 80;
-      default:
-        return 100;
-    }
-  }
-
-  double getFolateMinMcg() {
-    switch (age) {
-      case < 0.5:
-        return 65;
-      case < 1:
-        return 80;
-      case < 4:
-        return 150;
-      case < 9:
-        return 200;
-      case < 14:
-        return 300;
-      default:
-        switch (genderData) {
-          case .male || .female:
-            return 400;
-          case .pregnantFemale:
-            return 600;
-          case .lactatingFemale:
-            return 500;
-        }
-    }
-  }
-
-  double getFolateMaxMcg() {
-    switch (age) {
-      case < 1:
-        return double.infinity;
-      case < 4:
-        return 300;
-      case < 9:
-        return 400;
-      case < 14:
-        return 600;
-      case < 19:
-        return 800;
-      default:
-        return 1000;
-    }
-  }
-
-  double getB12_Min_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 0.4;
-      case < 1:
-        return 0.5;
-      case < 4:
-        return 0.9;
-      case < 9:
-        return 1.2;
-      case < 13:
-        return 1.8;
-      default:
-        switch (genderData) {
-          case .male || .female:
-            return 2.4;
-          case .pregnantFemale:
-            return 2.6;
-          case .lactatingFemale:
-            return 2.8;
-        }
-    }
-  }
-
-  double getB5_Min_mg() {
-    switch (age) {
-      case < 0.5:
-        return 1.7;
-      case < 1:
-        return 1.8;
-      case < 4:
-        return 2;
-      case < 9:
-        return 3;
-      case < 14:
-        return 4;
-      default:
-        switch (genderData) {
-          case .male || .female:
-            return 5;
-          case .pregnantFemale:
-            return 6;
-          case .lactatingFemale:
-            return 7;
-        }
-    }
-  }
-
-  double getB7_Min_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 5;
-      case < 1:
-        return 6;
-      case < 4:
-        return 8;
-      case < 9:
-        return 12;
-      case < 14:
-        return 20;
-      default:
-        switch (genderData) {
-          case .pregnantFemale:
-            return 30;
-          case .lactatingFemale:
-            return 35;
-          default:
-            return age < 19 ? 25 : 30;
-        }
-    }
-  }
-
-  //MINERALS
-
-  double getCalciumMin_mg() {
-    switch (age) {
-      case < 0.5:
-        return 200;
-      case < 1:
-        return 260;
-      case < 4:
-        return 700;
-      case < 9:
-        return 1000;
-      case < 19:
-        return 1300;
-      case < 50:
-        return 1000;
-      case < 70:
-        return genderData == .male ? 1000 : 1200;
-      default:
-        return 1200;
-    }
-  }
-
-  double getCalciumMax_mg() {
-    switch (age) {
-      case < 0.5:
-        return 1000;
-      case < 1:
-        return 1500;
-      case < 9:
-        return 2500;
-      case < 19:
-        return 3000;
-      case < 51:
-        return 2500;
-      default:
-        return 2000;
-    }
-  }
-
-  double getChromiumMin_mcg() {
-    switch (age) {
-      case < 0.5:
-        return 0.2;
-      case < 1:
-        return 5.5;
-      case < 4:
-        return 11;
-      case < 9:
-        return 15;
-    }
-
-    switch (genderData) {
-      case .male:
-        switch (age) {
-          case < 14:
-            return 25;
-          case < 51:
-            return 35;
-          default:
-            return 30;
-        }
-      case .female:
-        switch (age) {
-          case < 14:
-            return 21;
-          case < 19:
-            return 24;
-          case < 51:
-            return 25;
-          default:
-            return 20;
-        }
-
-      case .pregnantFemale:
-        switch (age) {
-          case < 19:
-            return 29;
-          default:
-            return 30;
-        }
-
-      case .lactatingFemale:
-        return age < 19 ? 44 : 45;
-    }
-  }
 
   Food getRDI() {
     return Food(
@@ -594,78 +164,29 @@ class RDI {
       salt: null,
       total_kcal: null,
       water: null,
-      choline: Quantity(
-        Interval.withPowerOfTen(
-          getCholineRDIMin_mg(),
-          getCholineRDIMax_mg(),
-          -3,
-        ),
-        null,
-      ),
+      choline: CHOLINE.getQuantity(age, genderData, null),
       vitamins: Vitamins(
-        a: Quantity(
-          Interval.withPowerOfTen(getA_RDIMin_mcg(), getA_RDIMax_mcg(), -6),
-          null,
-        ),
-        c: Quantity(
-          Interval.withPowerOfTen(getCMin_RDI_mg(), getCMax_RDI_mg(), -3),
-          null,
-        ),
-        d: Quantity(
-          Interval.withPowerOfTen(getDMin_RDI_mcg(), getDMax_RDI_mcg(), -6),
-          null,
-        ),
-        e: Quantity(
-          Interval.withPowerOfTen(getE_Min_mg(), getE_Max_mg(), -3),
-          null,
-        ),
-        k: Quantity(
-          Interval.withPowerOfTen(getK_Min_mcg(), double.infinity, -6),
-          null,
-        ),
-        b1: Quantity(
-          Interval.withPowerOfTen(getB1_Min_mg(), double.infinity, -3),
-          null,
-        ),
-        b2: Quantity(
-          Interval.withPowerOfTen(getB2_Min_mg(), double.infinity, -3),
-          null,
-        ),
-        b3: Quantity(
-          Interval.withPowerOfTen(getB3_Min_mg(), getB3_Max_mg(), -3),
-          null,
-        ),
-        b6: Quantity(
-          Interval.withPowerOfTen(getB6_Min_mg(), getB6_Max_mg(), -3),
-          null,
-        ),
-        folate: Quantity(
-          Interval.withPowerOfTen(getFolateMinMcg(), getFolateMaxMcg(), -6),
-          null,
-        ),
-        b12: Quantity(
-          Interval.withPowerOfTen(getB12_Min_mcg(), double.infinity, -6),
-          null,
-        ),
-        b5: Quantity(
-          Interval.withPowerOfTen(getB5_Min_mg(), double.infinity, -3),
-          null,
-        ),
-        b7: Quantity(
-          Interval.withPowerOfTen(getB7_Min_mcg(), double.infinity, -6),
-          null,
-        ),
+        a: VITAMIN_A.getQuantityDefaultAbsorption(age, genderData, .retinol),
+        c: VITAMIN_C.getQuantityDefaultAbsorption(age, genderData, .c),
+        d: VITAMIN_D.getQuantityDefaultAbsorption(age, genderData, .d2),
+        e: VITAMIN_E.getQuantityDefaultAbsorption(age, genderData, .e),
+        k: VITAMIN_K.getQuantityDefaultAbsorption(age, genderData, .k1),
+        b1: B1.getQuantity(age, genderData, null),
+        b2: null, //TODO
+        b3: null, //TODO
+        b6: null, //TODO
+        folate: null, //TODO
+        b12: null, //TODO
+        b5: null, //TODO
+        b7: null, //TODO
       ),
       minerals: Minerals(
-        calcium: Quantity(
-          Interval.withPowerOfTen(getCalciumMin_mg(), getCalciumMax_mg(), -3),
-          null,
+        calcium: CALCIUM.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantCalcium, //TODO not sure
         ),
-        chromium: Quantity(
-          Interval.withPowerOfTen(getChromiumMin_mcg(), double.infinity, -6),
-          null,
-        ),
-
+        chromium: null, //TODO
         //TODO
       ),
       carbs: Carbs(sugars: Sugars()),
@@ -679,5 +200,155 @@ class RDI {
         //TODO
       ),
     );
+  }
+}
+
+class RDIAndTULTable {
+  const RDIAndTULTable(this.rdi, this.tul);
+
+  final RDITable rdi;
+  final RDITable tul;
+
+  Interval getInterval(double age, GenderData genderData) {
+    final rdiValue = rdi.getRDIValue(age, genderData);
+    final tulValue = tul.getRDIValue(age, genderData);
+
+    return Interval(rdiValue, tulValue);
+  }
+
+  Quantity getQuantity(
+    double age,
+    GenderData genderData,
+    Interval? absorption,
+  ) {
+    return Quantity(getInterval(age, genderData), absorption);
+  }
+
+  Quantity getQuantityDefaultAbsorption(
+    double age,
+    GenderData genderData,
+    AbsorptionData absortionData,
+  ) {
+    return getQuantity(age, genderData, getDefaultAbsorption(absortionData));
+  }
+}
+
+class RDITable {
+  const RDITable(
+    this.child,
+    this.male,
+    this.female,
+    this.pregnantFemale,
+    this.lactatingFemale,
+    this.powerOfTen,
+  );
+
+  RDITable.noLimit()
+    : this(
+        [double.infinity, double.infinity, double.infinity, double.infinity],
+        [double.infinity, double.infinity, double.infinity, double.infinity],
+        [double.infinity, double.infinity, double.infinity, double.infinity],
+        [double.infinity, double.infinity, double.infinity, double.infinity],
+        [double.infinity, double.infinity, double.infinity, double.infinity],
+        0,
+      );
+
+  ///0-6 months
+  ///6-12 months
+  ///1-3y
+  ///4-8y
+  final List<double> child;
+
+  ///9-13y
+  ///14-18y
+  ///19-30y
+  ///31-50y
+  ///51-70y
+  ///>70y
+  final List<double> male;
+
+  ///9-13y
+  ///14-18y
+  ///19-30y
+  ///31-50y
+  ///51-70y
+  ///>70y
+  final List<double> female;
+
+  ///14-18y
+  ///19-30y
+  ///31-50y
+  final List<double> pregnantFemale;
+
+  ///14-18y
+  ///19-30y
+  ///31-50y
+  final List<double> lactatingFemale;
+
+  final int powerOfTen;
+
+  double getRDIValue(double age, GenderData genderData) {
+    return getRDIValueWithoutPower(age, genderData) * pow(10, powerOfTen);
+  }
+
+  double getRDIValueWithoutPower(double age, GenderData genderData) {
+    switch (age) {
+      case < 0.5:
+        return child[0];
+
+      case < 1:
+        return child[1];
+
+      case < 4:
+        return child[2];
+
+      case < 9:
+        return child[3];
+
+      case < 14:
+        return genderData == .male ? male[0] : female[0];
+
+      case < 19:
+        switch (genderData) {
+          case .male:
+            return male[1];
+          case .female:
+            return female[1];
+          case .pregnantFemale:
+            return pregnantFemale[0];
+          case .lactatingFemale:
+            return lactatingFemale[0];
+        }
+
+      case < 31:
+        switch (genderData) {
+          case .male:
+            return male[2];
+          case .female:
+            return female[2];
+          case .pregnantFemale:
+            return pregnantFemale[1];
+          case .lactatingFemale:
+            return lactatingFemale[1];
+        }
+
+      case < 51:
+        switch (genderData) {
+          case .male:
+            return male[3];
+          case .female:
+            return female[3];
+          case .pregnantFemale:
+            return pregnantFemale[2];
+          case .lactatingFemale:
+            return lactatingFemale[2];
+        }
+
+      case < 70:
+        return genderData == .male ? male[4] : female[4];
+
+      default:
+        return genderData == .male ? male[5] : female[5];
+    }
   }
 }
