@@ -500,6 +500,93 @@ class RDI {
     }
   }
 
+  //MINERALS
+
+  double getCalciumMin_mg() {
+    switch (age) {
+      case < 0.5:
+        return 200;
+      case < 1:
+        return 260;
+      case < 4:
+        return 700;
+      case < 9:
+        return 1000;
+      case < 19:
+        return 1300;
+      case < 50:
+        return 1000;
+      case < 70:
+        return genderData == .male ? 1000 : 1200;
+      default:
+        return 1200;
+    }
+  }
+
+  double getCalciumMax_mg() {
+    switch (age) {
+      case < 0.5:
+        return 1000;
+      case < 1:
+        return 1500;
+      case < 9:
+        return 2500;
+      case < 19:
+        return 3000;
+      case < 51:
+        return 2500;
+      default:
+        return 2000;
+    }
+  }
+
+  double getChromiumMin_mcg() {
+    switch (age) {
+      case < 0.5:
+        return 0.2;
+      case < 1:
+        return 5.5;
+      case < 4:
+        return 11;
+      case < 9:
+        return 15;
+    }
+
+    switch (genderData) {
+      case .male:
+        switch (age) {
+          case < 14:
+            return 25;
+          case < 51:
+            return 35;
+          default:
+            return 30;
+        }
+      case .female:
+        switch (age) {
+          case < 14:
+            return 21;
+          case < 19:
+            return 24;
+          case < 51:
+            return 25;
+          default:
+            return 20;
+        }
+
+      case .pregnantFemale:
+        switch (age) {
+          case < 19:
+            return 29;
+          default:
+            return 30;
+        }
+
+      case .lactatingFemale:
+        return age < 19 ? 44 : 45;
+    }
+  }
+
   Food getRDI() {
     return Food(
       mass: 0,
@@ -556,20 +643,29 @@ class RDI {
           Interval.withPowerOfTen(getFolateMinMcg(), getFolateMaxMcg(), -6),
           null,
         ),
-        b12: Quantity.optional(
+        b12: Quantity(
           Interval.withPowerOfTen(getB12_Min_mcg(), double.infinity, -6),
           null,
         ),
-        b5: Quantity.optional(
+        b5: Quantity(
           Interval.withPowerOfTen(getB5_Min_mg(), double.infinity, -3),
           null,
         ),
-        b7: Quantity.optional(
+        b7: Quantity(
           Interval.withPowerOfTen(getB7_Min_mcg(), double.infinity, -6),
           null,
         ),
       ),
       minerals: Minerals(
+        calcium: Quantity(
+          Interval.withPowerOfTen(getCalciumMin_mg(), getCalciumMax_mg(), -3),
+          null,
+        ),
+        chromium: Quantity(
+          Interval.withPowerOfTen(getChromiumMin_mcg(), double.infinity, -6),
+          null,
+        ),
+
         //TODO
       ),
       carbs: Carbs(sugars: Sugars()),
