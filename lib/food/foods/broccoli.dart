@@ -41,7 +41,7 @@ Food getFrozenBroccoli(bool? isMale) {
       iron: Quantity.defaultAbsorptionExact(0.72, .nonHemeIron, -3),
       iodine: null,
       magnesium: Quantity.defaultAbsorptionExact(16, .plantMagnesium, -3),
-      manganese: Quantity.exact_value(0.26, null),
+      manganese: Quantity.exact_value(0.26, null, -3),
       phosphorus: Quantity.defaultAbsorptionExact(59, .plantPhosphorus, -3),
       potassium: Quantity.exact_value(250, null, -3),
       selenium: Quantity.defaultAbsorptionExact(2.8, .plantSelenium, -6),
