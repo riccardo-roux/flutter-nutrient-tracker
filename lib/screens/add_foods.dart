@@ -81,6 +81,7 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Add food"),
       ),
+      //TODO improve that
       body: ListView.builder(
         shrinkWrap: true,
         itemCount: foods.length + 3,
@@ -97,10 +98,17 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
                   }
                 });
               },
-              child: Column(
-                children: [
-                  Text(item.key, style: TextStyle(fontWeight: FontWeight.bold)),
-                ],
+              child: Container(
+                padding: EdgeInsets.all(10),
+                color: selectedFoodId == item.key ? Colors.blue : null,
+                child: Column(
+                  children: [
+                    Text(
+                      item.key,
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
             );
           }
