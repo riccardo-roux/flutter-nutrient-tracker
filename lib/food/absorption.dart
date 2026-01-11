@@ -5,9 +5,6 @@ enum AbsorptionData {
   retinol,
 
   ///in plant-based foods
-  betaCarotene,
-
-  ///in plant-based foods
   d2,
 
   ///in animal-based foods
@@ -46,8 +43,6 @@ Interval getDefaultAbsorption(AbsorptionData data) {
   switch (data) {
     case .retinol:
       return Interval.exact(0.8);
-    case .betaCarotene:
-      return Interval(0.1, 0.9);
     case .hemeIron:
       return Interval(0.15, 0.35);
     case .nonHemeIron:

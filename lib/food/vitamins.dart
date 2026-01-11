@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Interval;
 import 'package:flutter_nutrient_tracker/components/quantity_widget.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
@@ -62,7 +62,7 @@ class Vitamins {
   Quantity? b7;
   Quantity? b12;
   Quantity? folate;
-  Quantity? a;
+  VitaminA? a;
   Quantity? c;
   Quantity? d;
   Quantity? e;
@@ -78,7 +78,7 @@ class Vitamins {
       b7: Quantity.times_scalar(b7, coef),
       b12: Quantity.times_scalar(b12, coef),
       folate: Quantity.times_scalar(folate, coef),
-      a: Quantity.times_scalar(a, coef),
+      a: a?.times_scalar(coef),
       c: Quantity.times_scalar(c, coef),
       d: Quantity.times_scalar(d, coef),
       e: Quantity.times_scalar(e, coef),
@@ -96,7 +96,7 @@ class Vitamins {
       b7: Quantity.add(b7, other.b7),
       b12: Quantity.add(b12, other.b12),
       folate: Quantity.add(folate, other.folate),
-      a: Quantity.add(a, other.a),
+      a: a?.add(other.a),
       c: Quantity.add(c, other.c),
       d: Quantity.add(d, other.d),
       e: Quantity.add(e, other.e),
@@ -161,9 +161,9 @@ class Vitamins {
           ),
           QuantityWidget(
             name: "Vitamin A",
-            quantity: a,
+            quantity: a?.getQuantity(),
             unit: "g",
-            rdiTarget: rdi?.a,
+            rdiTarget: rdi?.a?.getQuantity(),
           ),
           QuantityWidget(
             name: "Vitamin C",
@@ -191,6 +191,42 @@ class Vitamins {
           ),
         ],
       ),
+    );
+  }
+}
+
+class VitaminA {
+  const VitaminA(this.retinol_equivalent);
+
+  VitaminA.betaCarotene(Interval value)
+    : this(Interval.times_scalar(value, BETA_CAROTENE_TO_RETINOL_COEF)!);
+
+  static const BETA_CAROTENE_TO_RETINOL_COEF = 1.0 / 12.0;
+
+  final Interval retinol_equivalent;
+
+  Quantity getQuantity() {
+    return Quantity.defaultAbsorption(retinol_equivalent, .retinol);
+  }
+
+  VitaminA times_scalar(double coef) {
+    return VitaminA(Interval.times_scalar(retinol_equivalent, coef)!);
+  }
+
+  VitaminA add(VitaminA? other) {
+    if (other == null) return this;
+
+    return VitaminA(
+      Interval.add(retinol_equivalent, other.retinol_equivalent)!,
+    );
+  }
+
+  VitaminA addBetaCarotene(Interval value) {
+    return VitaminA(
+      Interval.add(
+        retinol_equivalent,
+        Interval.times_scalar(value, BETA_CAROTENE_TO_RETINOL_COEF),
+      )!,
     );
   }
 }

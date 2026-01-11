@@ -476,7 +476,7 @@ class RDI {
       water: WATER.getInterval(age, genderData),
       choline: CHOLINE.getQuantity(age, genderData, null),
       vitamins: Vitamins(
-        a: VITAMIN_A.getQuantityDefaultAbsorption(age, genderData, .retinol),
+        a: VitaminA(VITAMIN_A.getInterval(age, genderData)),
         c: VITAMIN_C.getQuantityDefaultAbsorption(age, genderData, .c),
         d: VITAMIN_D.getQuantityDefaultAbsorption(age, genderData, .d2),
         e: VITAMIN_E.getQuantityDefaultAbsorption(age, genderData, .e),

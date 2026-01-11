@@ -27,10 +27,7 @@ Food getChickenEgg(bool will_be_cooked) {
       b6: Quantity(Interval.withPowerOfTen(160, 190, -6), null),
       b12: Quantity(Interval.withPowerOfTen(0.65, 1.2, -6), null),
       folate: Quantity(Interval.exact(47, -6), null),
-      a: Quantity.defaultAbsorption(
-        Interval.withPowerOfTen(139, 187, -6),
-        .retinol,
-      ),
+      a: VitaminA(Interval.withPowerOfTen(139, 187, -6)),
       c: Quantity.exact_value(0, null, -3),
       d: Quantity.exact_value(2, null, -6),
       e: Quantity(Interval.withPowerOfTen(0.77, 1.47, -3), null),
