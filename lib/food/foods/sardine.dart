@@ -12,6 +12,7 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 Food getSardineCannedInOliveOilDrained(bool? isMale) {
   return Food(
     mass: 100,
+    additional_units: {"drained can": 95},
     price: Interval.exact(1.1),
     water: Interval.exact(60.9),
     total_kcal: Interval.exact(224),
