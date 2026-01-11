@@ -44,6 +44,8 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final foods = getFoods(widget.rdi?.genderData == .male);
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,

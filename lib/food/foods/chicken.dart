@@ -11,7 +11,7 @@ const double EGG_MASS_IN_G = 50;
 const double EGG_PRICE = 0.24;
 
 ///The will_be_cooked argument only affects the absorption here
-Food getChickenEgg(bool will_be_cooked) {
+Food getChickenEgg(bool will_be_cooked, bool? isMale) {
   return Food(
     mass: 100,
     price: Interval.exact(EGG_PRICE * 100 / EGG_MASS_IN_G, 0),
@@ -66,10 +66,9 @@ Food getChickenEgg(bool will_be_cooked) {
       monounsaturated: Interval(3.6, 3.7),
       polyunsaturated: Interval(1.64, 1.66),
       omega3: Omega3(
-        EPA: Interval.withPowerOfTen(0, 3, -3),
-        DHA: Interval.withPowerOfTen(45, 70, -3),
-        ALA: Interval.withPowerOfTen(50, 65, -3),
-      ),
+        EPA_equivalent: Interval.withPowerOfTen(0, 3, -3),
+        DHA_equivalent: Interval.withPowerOfTen(45, 70, -3),
+      ).addALA(Interval.withPowerOfTen(50, 65, -3), isMale),
       omega6: Interval(1.290 + 0.130, 1.990 + 0.190),
       trans: Interval(0.05, 0.1),
     ),

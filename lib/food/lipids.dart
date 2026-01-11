@@ -81,7 +81,7 @@ class Lipids {
     );
   }
 
-  Widget getWidget(BuildContext context, bool isMale, Lipids? rdi) {
+  Widget getWidget(BuildContext context, Lipids? rdi) {
     return Container(
       margin: EdgeInsets.only(top: 10),
       color: Theme.of(context).colorScheme.surfaceContainer,
@@ -100,11 +100,11 @@ class Lipids {
             interval: polyunsaturated,
             unit: "g",
           ),
-          omega3.getWidget(context, isMale, rdi?.omega3),
+          omega3.getWidget(context, rdi?.omega3),
           IntervalWidget(name: "Omega-6", interval: omega6, unit: "g"),
           IntervalWidget(
             name: "Omega-6/Omega-3 (EPA/DHA equivalent)",
-            interval: Interval.div(omega6, omega3.getEquivalentEPA_DHA(isMale)),
+            interval: Interval.div(omega6, omega3.getEquivalentEPA_DHA()),
             unit: "",
             rdiTarget: Interval(0, 5),
           ),
@@ -117,7 +117,7 @@ class Lipids {
 }
 
 class Omega3 {
-  Omega3({this.EPA, this.DHA, this.ALA});
+  Omega3({this.EPA_equivalent, this.DHA_equivalent});
 
   static const ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN = 0.08;
   static const ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN = 0.21;
@@ -126,94 +126,82 @@ class Omega3 {
 
   static const EPA_DHA_EQUIVALENT_RDI = Interval(0.500, double.infinity);
 
-  Map toJson() => {"EPA": EPA, "DHA": DHA, "ALA": ALA};
+  Map toJson() => {
+    "EPA_equivalent": EPA_equivalent,
+    "DHA_equivalent": DHA_equivalent,
+  };
 
   factory Omega3.fromJson(Map map) {
-    return Omega3(EPA: map["EPA"], DHA: map["DHA"], ALA: map["ALA"]);
+    return Omega3(
+      EPA_equivalent: map["EPA_equivalent"],
+      DHA_equivalent: map["DHA_equivalent"],
+    );
   }
 
-  Interval? EPA;
-  Interval? DHA;
-
-  ///Very poorly converted to usable EPA/DHA
-  Interval? ALA;
+  Interval? EPA_equivalent;
+  Interval? DHA_equivalent;
 
   Omega3 times_scalar(double coef) {
     return Omega3(
-      EPA: Interval.times_scalar(EPA, coef),
-      DHA: Interval.times_scalar(DHA, coef),
-      ALA: Interval.times_scalar(ALA, coef),
+      EPA_equivalent: Interval.times_scalar(EPA_equivalent, coef),
+      DHA_equivalent: Interval.times_scalar(DHA_equivalent, coef),
     );
   }
 
-  Interval? get_equivalent_EPA(bool is_male) {
-    return Interval.add(
-      EPA,
-      Interval.times_scalar(
-        ALA,
-        is_male
-            ? ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN
-            : ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN,
+  Omega3 addALA(Interval ALA, bool? isMale) {
+    //if gender is unknown, an interval is used to enforce accuracy
+    final coef = isMale == null
+        ? Interval(
+            ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN,
+            ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN,
+          )
+        : Interval.exact(
+            isMale
+                ? ALA_TO_EPA_CONVERSION_POURCENTAGE_MEN
+                : ALA_TO_EPA_CONVERSION_POURCENTAGE_WOMEN,
+          );
+
+    return Omega3(
+      EPA_equivalent: Interval.add(EPA_equivalent, Interval.times(ALA, coef)),
+      DHA_equivalent: Interval.add(
+        DHA_equivalent,
+        Interval.times_scalar(ALA, ALA_TO_DHA_CONVERSION_POURCENTAGE),
       ),
-    );
-  }
-
-  Interval? getEquivalentEPA_DHA(bool isMale) {
-    return Interval.add(get_equivalent_EPA(isMale), get_equivalent_DHA());
-  }
-
-  Interval? get_equivalent_DHA() {
-    return Interval.add(
-      DHA,
-      Interval.times_scalar(ALA, ALA_TO_DHA_CONVERSION_POURCENTAGE),
     );
   }
 
   Omega3 add(Omega3 other) {
     return Omega3(
-      EPA: Interval.add(EPA, other.EPA),
-      DHA: Interval.add(DHA, other.DHA),
-      ALA: Interval.add(ALA, other.ALA),
+      EPA_equivalent: Interval.add(EPA_equivalent, other.EPA_equivalent),
+      DHA_equivalent: Interval.add(DHA_equivalent, other.DHA_equivalent),
     );
   }
 
-  Widget getWidget(BuildContext context, bool isMale, Omega3? rdi) {
+  Interval? getEquivalentEPA_DHA() {
+    return Interval.add(EPA_equivalent, DHA_equivalent);
+  }
+
+  Widget getWidget(BuildContext context, Omega3? rdi) {
     return Container(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Column(
         children: [
           Text("Omega-3", style: Theme.of(context).textTheme.headlineSmall),
           IntervalWidget(
-            name: "EPA",
-            interval: EPA,
+            name: "EPA equivalent",
+            interval: EPA_equivalent,
             unit: "g",
-            rdiTarget: rdi?.EPA,
+            rdiTarget: rdi?.EPA_equivalent,
           ),
           IntervalWidget(
-            name: "DHA",
-            interval: DHA,
+            name: "DHA equivalent",
+            interval: DHA_equivalent,
             unit: "g",
-            rdiTarget: rdi?.DHA,
+            rdiTarget: rdi?.DHA_equivalent,
           ),
           IntervalWidget(
-            name: "ALA",
-            interval: ALA,
-            unit: "g",
-            rdiTarget: rdi?.ALA,
-          ),
-          IntervalWidget(
-            name: "Full EPA equivalent (EPA+ALA)",
-            interval: get_equivalent_EPA(isMale),
-            unit: "g",
-          ),
-          IntervalWidget(
-            name: "Full DHA equivalent (DHA+ALA)",
-            interval: get_equivalent_DHA(),
-            unit: "g",
-          ),
-          IntervalWidget(
-            name: "Ful EPA+DHA equivalent",
-            interval: getEquivalentEPA_DHA(isMale),
+            name: "EPA+DHA equivalent",
+            interval: getEquivalentEPA_DHA(),
             unit: "g",
             rdiTarget: EPA_DHA_EQUIVALENT_RDI,
           ),

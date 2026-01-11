@@ -58,11 +58,7 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
         widget.food.vitamins.getWidget(context, rdi?.vitamins),
         widget.food.minerals.getWidget(context, rdi?.minerals),
         widget.food.carbs.getWidget(context, rdi?.carbs),
-        widget.food.lipids.getWidget(
-          context,
-          widget.rdi?.genderData == GenderData.male,
-          rdi?.lipids,
-        ),
+        widget.food.lipids.getWidget(context, rdi?.lipids),
         widget.food.proteins.getWidget(context, rdi?.proteins),
       ],
     );
