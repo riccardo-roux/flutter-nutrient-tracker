@@ -40,7 +40,6 @@ class Lipids {
     );
   }
 
-  ///in mg
   Interval? cholesterol;
 
   Interval? total;

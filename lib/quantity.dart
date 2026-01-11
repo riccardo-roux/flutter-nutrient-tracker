@@ -33,6 +33,8 @@ class Quantity {
     int powerOfTen,
   ) : this(Interval.exact(value, powerOfTen), getDefaultAbsorption(data));
 
+  Quantity.zero() : this(Interval.zero(), null);
+
   Map toJson() => {"value": value, "absorption": absorption};
 
   factory Quantity.fromJson(Map map) {
@@ -75,6 +77,8 @@ class Interval {
 
   Interval.exact(double value, [int powerOfTen = 0])
     : this(value * pow(10, powerOfTen), value * pow(10, powerOfTen));
+
+  Interval.zero() : this(0, 0);
 
   Map<String, double> toJson() => {"min": min, "max": max};
 
