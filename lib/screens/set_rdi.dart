@@ -37,42 +37,35 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text("Gender"),
-          RadioGroup(
-            groupValue: genderData,
+          DropdownButton(
+            hint: Text("Gender"),
+            value: genderData,
+            items: GenderData.values.map((genderDataInner) {
+              String string_data;
+
+              switch (genderDataInner) {
+                case .male:
+                  string_data = "Male";
+                  break;
+                case .female:
+                  string_data = "Female";
+                  break;
+                case .pregnantFemale:
+                  string_data = "Pregnant female";
+                  break;
+                case .lactatingFemale:
+                  string_data = "Lactating female";
+                  break;
+              }
+
+              return DropdownMenuItem(
+                value: genderDataInner,
+                child: Text(string_data),
+              );
+            }).toList(),
             onChanged: (newValue) {
               setState(() => genderData = newValue);
             },
-
-            child: SingleChildScrollView(
-              child: Row(
-                children: GenderData.values.map((genderData) {
-                  String string_data;
-
-                  switch (genderData) {
-                    case .male:
-                      string_data = "Male";
-                      break;
-                    case .female:
-                      string_data = "Female";
-                      break;
-                    case .pregnantFemale:
-                      string_data = "Pregnant female";
-                      break;
-                    case .lactatingFemale:
-                      string_data = "Lactating female";
-                      break;
-                  }
-
-                  return Expanded(
-                    child: RadioListTile(
-                      value: genderData,
-                      title: Text(string_data),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
           ),
 
           TextField(
