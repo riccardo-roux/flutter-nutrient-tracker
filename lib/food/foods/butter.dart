@@ -16,6 +16,7 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
     total_kcal: Interval.exact(753),
     salt: Interval.exact(0.035),
     choline: null,
+    oxalates: Interval.zero(),
     vitamins: Vitamins(
       b1: Quantity(Interval.withPowerOfTen(0, 0.02, -3), null),
       b2: Quantity.exact_value(0.03, null, -3),
@@ -70,7 +71,6 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
       ),
     ),
     carbs: Carbs(
-      total: Interval.exact(0.71),
       fibers: Interval.exact(0),
       net: Interval.exact(0.71),
       starch: Interval.exact(0),

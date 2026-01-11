@@ -17,8 +17,10 @@ Food getSardineCannedInOliveOilDrained(bool? isMale) {
     water: Interval.exact(60.9),
     total_kcal: Interval.exact(224),
     salt: Interval(0.3, 1.8),
+    choline: null,
+    oxalates: Interval.zero(),
     proteins: Proteins(total: Quantity(Interval(18.2, 26.7), null)),
-    carbs: Carbs(total: Interval(0, 0.22), sugars: Sugars.zero()),
+    carbs: Carbs(net: Interval(0, 0.22), sugars: Sugars.zero()),
     lipids: Lipids(
       total: Interval(7, 21),
       saturated: Interval(0.45, 5.7),

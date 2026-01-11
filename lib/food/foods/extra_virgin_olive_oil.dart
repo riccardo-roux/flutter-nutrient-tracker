@@ -16,6 +16,7 @@ Food getExtraVirginOliveOil(bool? isMale) {
     total_kcal: Interval.exact(899),
     salt: Interval(0, 0.013),
     choline: null,
+    oxalates: Interval.zero(),
     vitamins: Vitamins(
       b1: Quantity.zero(),
       b2: Quantity.zero(),
@@ -70,7 +71,6 @@ Food getExtraVirginOliveOil(bool? isMale) {
       ),
     ),
     carbs: Carbs(
-      total: Interval.zero(),
       fibers: Interval.zero(),
       net: Interval.zero(),
       starch: Interval.zero(),

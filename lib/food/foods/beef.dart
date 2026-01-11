@@ -16,6 +16,7 @@ Food getRaw85PercentLeanGroundBeef(bool? isMale) {
     total_kcal: Interval.exact(215),
     salt: Interval(0.09, 0.12),
     choline: null,
+    oxalates: Interval.zero(),
     vitamins: Vitamins(
       b1: Quantity.exact_value(0.042, null, -3),
       b2: Quantity.exact_value(0.15, null, -3),
@@ -64,7 +65,6 @@ Food getRaw85PercentLeanGroundBeef(bool? isMale) {
       ),
     ),
     carbs: Carbs(
-      total: Interval.exact(0.47),
       fibers: Interval.exact(0),
       net: Interval.exact(0.47),
       starch: Interval.exact(0),

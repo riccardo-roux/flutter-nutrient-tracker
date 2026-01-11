@@ -460,21 +460,26 @@ final SODIUM = RDIAndTULTable(
 );
 
 class RDI {
-  const RDI(this.age, this.genderData, this.weight);
+  const RDI(this.age, this.genderData, this.weight, this.proneToKidneyStones);
 
   ///in years
   final double age;
   final GenderData genderData;
   final int? weight;
+  final bool proneToKidneyStones;
 
   Food getRDI() {
     return Food(
       mass: 0,
+      additional_units: null,
       price: null,
       salt: null,
       total_kcal: null,
       water: WATER.getInterval(age, genderData),
       choline: CHOLINE.getQuantity(age, genderData, null),
+      oxalates: proneToKidneyStones
+          ? Interval.withPowerOfTen(0, 100, -3)
+          : null,
       vitamins: Vitamins(
         a: VitaminA(VITAMIN_A.getInterval(age, genderData)),
         c: VITAMIN_C.getQuantityDefaultAbsorption(age, genderData, .c),

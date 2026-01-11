@@ -54,6 +54,12 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
           unit: "g",
           rdiTarget: rdi?.choline,
         ),
+        IntervalWidget(
+          name: "Oxalates",
+          interval: widget.food.oxalates,
+          unit: "g",
+          rdiTarget: rdi?.oxalates,
+        ),
 
         widget.food.vitamins.getWidget(context, rdi?.vitamins),
         widget.food.minerals.getWidget(context, rdi?.minerals),

@@ -27,6 +27,7 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
     total_kcal: Interval.exact(140, 0),
     choline: Quantity.exact_value(293.8, null, -3),
     salt: Interval(0.29, 0.34),
+    oxalates: Interval.zero(),
     vitamins: Vitamins(
       b1: Quantity(Interval.withPowerOfTen(30, 50, -6), null),
       b2: Quantity(Interval.withPowerOfTen(410, 520, -6), null),
@@ -61,7 +62,6 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
       zinc: Quantity(Interval.withPowerOfTen(0.85, 1.14, -3), null),
     ),
     carbs: Carbs(
-      total: Interval(0.06, 0.12),
       fibers: Interval.exact(0, 0),
       net: Interval(0.06, 0.12),
       starch: Interval.exact(0, 0),

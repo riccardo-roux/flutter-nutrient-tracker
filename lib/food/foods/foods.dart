@@ -2,6 +2,7 @@ import 'dart:collection';
 
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/beef.dart';
+import 'package:flutter_nutrient_tracker/food/foods/broccoli.dart';
 import 'package:flutter_nutrient_tracker/food/foods/butter.dart';
 import 'package:flutter_nutrient_tracker/food/foods/chicken.dart';
 import 'package:flutter_nutrient_tracker/food/foods/extra_virgin_olive_oil.dart';
@@ -18,5 +19,6 @@ HashMap<String, Food> getFoods(bool? isMale) {
     MapEntry("85% raw lean ground beef", getRaw85PercentLeanGroundBeef(isMale)),
     MapEntry("Unsalted 80% fat butter", getUnsalted80PercentFatButter(isMale)),
     MapEntry("Extra virgin olive oil", getExtraVirginOliveOil(isMale)),
+    MapEntry("Frozen broccoli", getFrozenBroccoli(isMale)),
   ]);
 }

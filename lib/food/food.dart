@@ -10,12 +10,13 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 class Food {
   Food({
     required this.mass,
-    this.additional_units,
-    this.price,
-    this.water,
-    this.total_kcal,
-    this.salt,
-    this.choline,
+    required this.additional_units,
+    required this.price,
+    required this.water,
+    required this.total_kcal,
+    required this.salt,
+    required this.choline,
+    required this.oxalates,
     required this.vitamins,
     required this.minerals,
     required this.carbs,
@@ -26,6 +27,13 @@ class Food {
   Food.zero()
     : this(
         mass: 0,
+        additional_units: null,
+        price: null,
+        water: null,
+        total_kcal: null,
+        salt: null,
+        choline: null,
+        oxalates: null,
         carbs: Carbs(sugars: Sugars()),
         lipids: Lipids(omega3: Omega3()),
         minerals: Minerals(),
@@ -41,6 +49,7 @@ class Food {
     "total_kcal": total_kcal,
     "salt": salt,
     "choline": choline,
+    "oxalates": oxalates,
     "vitamins": vitamins,
     "minerals": minerals,
     "carbs": carbs,
@@ -57,6 +66,7 @@ class Food {
       total_kcal: map["total_kcal"],
       salt: map["salt"],
       choline: map["choline"],
+      oxalates: map["oxalates"],
       vitamins: map["vitamins"],
       minerals: map["minerals"],
       carbs: map["carbs"],
@@ -82,6 +92,9 @@ class Food {
   Interval? salt;
 
   Quantity? choline;
+
+  ///Plant toxin
+  Interval? oxalates;
 
   Vitamins vitamins;
   Minerals minerals;
@@ -111,6 +124,7 @@ class Food {
       total_kcal: Interval.times_scalar(total_kcal, coef),
       salt: Interval.times_scalar(salt, coef),
       choline: Quantity.times_scalar(choline, coef),
+      oxalates: Interval.times_scalar(oxalates, coef),
       vitamins: vitamins.times_scalar(coef),
       minerals: minerals.times_scalar(coef),
       carbs: carbs.times_scalar(coef),
@@ -128,6 +142,7 @@ class Food {
       total_kcal: Interval.add(total_kcal, other.total_kcal),
       salt: Interval.add(salt, other.salt),
       choline: Quantity.add(choline, other.choline),
+      oxalates: Interval.add(oxalates, other.oxalates),
       vitamins: vitamins.add(other.vitamins),
       minerals: minerals.add(other.minerals),
       carbs: carbs.add(other.carbs),

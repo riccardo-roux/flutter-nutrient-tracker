@@ -16,6 +16,7 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
   TextEditingController ageController = TextEditingController();
   TextEditingController weightController = TextEditingController();
   GenderData? genderData;
+  bool proneToKidneyStones = false;
 
   @override
   void initState() {
@@ -42,17 +43,13 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
             onChanged: (newValue) {
               setState(() => genderData = newValue);
             },
-            //TODO find a way to make it work without hard-coding the height
-            child: SizedBox(
-              height: 100,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemCount: GenderData.values.length,
-                itemBuilder: (context, index) {
+
+            child: SingleChildScrollView(
+              child: Row(
+                children: GenderData.values.map((genderData) {
                   String string_data;
 
-                  switch (GenderData.values[index]) {
+                  switch (genderData) {
                     case .male:
                       string_data = "Male";
                       break;
@@ -67,32 +64,39 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
                       break;
                   }
 
-                  //TODO find a way to make it work without hard-coding the width
-                  return SizedBox(
-                    width: 300,
+                  return Expanded(
                     child: RadioListTile(
-                      value: GenderData.values[index],
+                      value: genderData,
                       title: Text(string_data),
                     ),
                   );
-                },
+                }).toList(),
               ),
             ),
           ),
 
-          Text("Age"),
           TextField(
             controller: ageController,
             keyboardType: TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(hint: Text("Age in years")),
           ),
 
-          Text(
-            "Weight (in kg, optional, for protein minimum intake calculation)",
-          ),
           TextField(
             controller: weightController,
             keyboardType: TextInputType.numberWithOptions(decimal: false),
+            decoration: InputDecoration(
+              hint: Text("Weight (in kg, optional, to calculate protein RDI)"),
+            ),
           ),
+
+          CheckboxListTile(
+            value: proneToKidneyStones,
+            onChanged: (newValue) =>
+                setState(() => proneToKidneyStones = newValue ?? false),
+            title: Text("Prone to kidney stones"),
+          ),
+
+          SizedBox(height: 20),
 
           ElevatedButton(
             onPressed:
@@ -104,6 +108,7 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
                         double.parse(ageController.text),
                         genderData!,
                         int.tryParse(weightController.text),
+                        proneToKidneyStones,
                       ),
                     );
                     Navigator.pop(context);
