@@ -40,7 +40,12 @@ class _NutrientsDisplayState extends State<NutrientsDisplay> {
           ),
         Text("${widget.food.mass}g"),
         IntervalWidget(interval: widget.food.price, unit: "€"),
-        IntervalWidget(name: "Water", interval: widget.food.water, unit: "g"),
+        IntervalWidget(
+          name: "Water",
+          interval: widget.food.water,
+          unit: "g",
+          rdiTarget: rdi?.water,
+        ),
         IntervalWidget(interval: widget.food.total_kcal, unit: "kcal"),
         IntervalWidget(name: "Salt", interval: widget.food.salt, unit: "g"),
         QuantityWidget(

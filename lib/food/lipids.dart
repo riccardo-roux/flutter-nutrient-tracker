@@ -124,6 +124,8 @@ class Omega3 {
 
   static const ALA_TO_DHA_CONVERSION_POURCENTAGE = 0.001;
 
+  static const EPA_DHA_EQUIVALENT_RDI = Interval(0.500, double.infinity);
+
   Map toJson() => {"EPA": EPA, "DHA": DHA, "ALA": ALA};
 
   factory Omega3.fromJson(Map map) {
@@ -208,6 +210,12 @@ class Omega3 {
             name: "Full DHA equivalent (DHA+ALA)",
             interval: get_equivalent_DHA(),
             unit: "g",
+          ),
+          IntervalWidget(
+            name: "Ful EPA+DHA equivalent",
+            interval: getEquivalentEPA_DHA(isMale),
+            unit: "g",
+            rdiTarget: EPA_DHA_EQUIVALENT_RDI,
           ),
         ],
       ),

@@ -10,7 +10,23 @@ import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
+//Most of the RDIs and TULs come from https://ods.od.nih.gov/HealthInformation/nutrientrecommendations.aspx
+
+const MIN_PROTEIN_PER_KG_OF_BODY_WEIGHT = 1.6;
+
 enum GenderData { male, female, pregnantFemale, lactatingFemale }
+
+final WATER = RDIAndTULTable(
+  RDITable(
+    [0.7, 0.8, 1.3, 1.7],
+    [2.4, 3.3, 3.7, 3.7, 3.7, 3.7],
+    [2.1, 2.3, 2.7, 2.7, 2.7, 2.7],
+    [3, 3, 3],
+    [3.8, 3.8, 3.8],
+    3,
+  ),
+  RDITable.noLimit(),
+);
 
 const CHOLINE = RDIAndTULTable(
   RDITable(
@@ -27,7 +43,7 @@ const CHOLINE = RDIAndTULTable(
     [2, 3, 3.5, 3.5, 3.5, 3.5],
     [3, 3.5, 3.5],
     [3, 3.5, 3.5],
-    -3,
+    0,
   ),
 );
 
@@ -131,6 +147,111 @@ final B1 = RDIAndTULTable(
   RDITable.noLimit(),
 );
 
+final B2 = RDIAndTULTable(
+  RDITable(
+    [0.3, 0.4, 0.5, 0.6],
+    [0.9, 1.3, 1.3, 1.3, 1.3, 1.3],
+    [0.9, 1, 1.1, 1.1, 1.1, 1.1],
+    [1.4, 1.4, 1.4],
+    [1.6, 1.6, 1.6],
+    -3,
+  ),
+  RDITable.noLimit(),
+);
+
+const B3 = RDIAndTULTable(
+  RDITable(
+    [2, 4, 6, 8],
+    [12, 16, 16, 16, 16, 16],
+    [12, 14, 14, 14, 14, 14],
+    [18, 18, 18],
+    [17, 17, 17],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 10, 15],
+    [20, 30, 35, 35, 35, 35],
+    [20, 30, 35, 35, 35, 35],
+    [30, 35, 35],
+    [30, 35, 35],
+    -3,
+  ),
+);
+
+const B6 = RDIAndTULTable(
+  RDITable(
+    [0.1, 0.3, 0.5, 0.6],
+    [1, 1.3, 1.3, 1.3, 1.7, 1.7],
+    [1, 1.2, 1.3, 1.3, 1.5, 1.5],
+    [1.9, 1.9, 1.9],
+    [2, 2, 2],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 30, 40],
+    [60, 80, 100, 100, 100, 100],
+    [60, 80, 100, 100, 100, 100],
+    [80, 100, 100],
+    [80, 100, 100],
+    -3,
+  ),
+);
+
+const FOLATE = RDIAndTULTable(
+  RDITable(
+    [65, 80, 150, 200],
+    [300, 400, 400, 400, 400, 400],
+    [300, 400, 400, 400, 400, 400],
+    [600, 600, 600],
+    [500, 500, 500],
+    -6,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 300, 400],
+    [600, 800, 1000, 1000, 1000, 1000],
+    [600, 800, 1000, 1000, 1000, 1000],
+    [800, 1000, 1000],
+    [800, 1000, 1000],
+    -6,
+  ),
+);
+
+final B12 = RDIAndTULTable(
+  RDITable(
+    [0.4, 0.5, 0.9, 1.2],
+    [1.8, 2.4, 2.4, 2.4, 2.4, 2.4],
+    [1.8, 2.4, 2.4, 2.4, 2.4, 2.4],
+    [2.6, 2.6, 2.6],
+    [2.8, 2.8, 2.8],
+    -6,
+  ),
+  RDITable.noLimit(),
+);
+
+final B5 = RDIAndTULTable(
+  RDITable(
+    [1.7, 1.8, 2, 3],
+    [4, 5, 5, 5, 5, 5],
+    [4, 5, 5, 5, 5, 5],
+    [6, 6, 6],
+    [7, 7, 7],
+    -3,
+  ),
+  RDITable.noLimit(),
+);
+
+final B7 = RDIAndTULTable(
+  RDITable(
+    [5, 6, 8, 12],
+    [20, 25, 30, 30, 30, 30],
+    [20, 25, 30, 30, 30, 30],
+    [30, 30, 30],
+    [35, 35, 35],
+    -6,
+  ),
+  RDITable.noLimit(),
+);
+
 const CALCIUM = RDIAndTULTable(
   RDITable(
     [200, 260, 700, 1000],
@@ -150,12 +271,201 @@ const CALCIUM = RDIAndTULTable(
   ),
 );
 
+final CHROMIUM = RDIAndTULTable(
+  RDITable(
+    [0.2, 5.5, 11, 15],
+    [25, 35, 35, 35, 30, 30],
+    [21, 24, 25, 25, 20, 20],
+    [29, 30, 30],
+    [44, 45, 45],
+    -6,
+  ),
+  RDITable.noLimit(),
+);
+
+const COPPER = RDIAndTULTable(
+  RDITable(
+    [200, 220, 340, 440],
+    [700, 890, 900, 900, 900, 900],
+    [700, 890, 900, 900, 900, 900],
+    [1000, 1000, 1000],
+    [1300, 1300, 1300],
+    -6,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 1000, 3000],
+    [5000, 8000, 10000, 10000, 10000, 10000],
+    [5000, 8000, 10000, 10000, 10000, 10000],
+    [8000, 10000, 10000],
+    [8000, 10000, 10000],
+    -6,
+  ),
+);
+
+const IODINE = RDIAndTULTable(
+  RDITable(
+    [110, 130, 90, 90],
+    [120, 150, 150, 150, 150, 150],
+    [120, 150, 150, 150, 150, 150],
+    [220, 220, 220],
+    [290, 290, 290],
+    -6,
+  ),
+  RDITable(
+    [0.7, 0.9, 1.3, 2.2],
+    [10, 10, 10, 10, 10, 10],
+    [10, 10, 10, 10, 10, 10],
+    [10, 10, 10],
+    [10, 10, 10],
+    -3,
+  ),
+);
+
+const IRON = RDIAndTULTable(
+  RDITable(
+    [0.27, 11, 7, 10],
+    [8, 11, 8, 8, 8, 8],
+    [8, 15, 18, 18, 8, 8],
+    [27, 27, 27],
+    [10, 9, 9],
+    -3,
+  ),
+  RDITable(
+    [40, 40, 40, 40],
+    [40, 45, 45, 45, 45, 45],
+    [40, 45, 45, 45, 45, 45],
+    [45, 45, 45],
+    [45, 45, 45],
+    -3,
+  ),
+);
+
+const MAGNESIUM = RDIAndTULTable(
+  RDITable(
+    [30, 75, 80, 130],
+    [240, 410, 400, 420, 420, 420],
+    [240, 360, 310, 320, 320, 320],
+    [400, 350, 360],
+    [360, 310, 320],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 65, 110],
+    [350, 350, 350, 350, 350, 350],
+    [350, 350, 350, 350, 350, 350],
+    [350, 350, 350],
+    [350, 350, 350],
+    -3,
+  ),
+);
+
+const MANGANESE = RDIAndTULTable(
+  RDITable(
+    [0.003, 0.6, 1.2, 1.5],
+    [1.9, 2.2, 2.3, 2.3, 2.3, 2.3],
+    [1.6, 1.6, 1.8, 1.8, 1.8, 1.8],
+    [2, 2, 2],
+    [2.6, 2.6, 2.6],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 2, 3],
+    [6, 9, 11, 11, 11, 11],
+    [6, 9, 11, 11, 11, 11],
+    [9, 11, 11],
+    [9, 11, 11],
+    -3,
+  ),
+);
+
+const PHOSPHORUS = RDIAndTULTable(
+  RDITable(
+    [100, 275, 460, 500],
+    [1250, 1250, 700, 700, 700, 700],
+    [1250, 1250, 700, 700, 700, 700],
+    [1250, 700, 700],
+    [1250, 700, 700],
+    -3,
+  ),
+  RDITable(
+    [double.infinity, double.infinity, 3, 3],
+    [4, 4, 4, 4, 4, 3],
+    [4, 4, 4, 4, 4, 3],
+    [3.5, 3.5, 3.5],
+    [4, 4, 4],
+    0,
+  ),
+);
+
+const SELENIUM = RDIAndTULTable(
+  RDITable(
+    [15, 20, 20, 30],
+    [40, 55, 55, 55, 55, 55],
+    [40, 55, 55, 55, 55, 55],
+    [60, 60, 60],
+    [70, 70, 70],
+    -6,
+  ),
+  RDITable(
+    [45, 60, 90, 150],
+    [280, 400, 400, 400, 400, 400],
+    [280, 400, 400, 400, 400, 400],
+    [400, 400, 400],
+    [400, 400, 400],
+    -6,
+  ),
+);
+
+const ZINC = RDIAndTULTable(
+  RDITable(
+    [2, 3, 3, 5],
+    [8, 11, 11, 11, 11, 11],
+    [8, 9, 8, 8, 8, 8],
+    [12, 11, 11],
+    [13, 12, 12],
+    -3,
+  ),
+  RDITable(
+    [4, 5, 7, 12],
+    [23, 34, 40, 40, 40, 40],
+    [23, 34, 40, 40, 40, 40],
+    [34, 40, 40],
+    [34, 40, 40],
+    -3,
+  ),
+);
+
+final POTASSIUM = RDIAndTULTable(
+  RDITable(
+    [400, 860, 2000, 2300],
+    [2500, 3000, 3400, 3400, 3400, 3400],
+    [2300, 2300, 2600, 2600, 2600, 2600],
+    [2600, 2900, 2900],
+    [2500, 2800, 2800],
+    -3,
+  ),
+  RDITable.noLimit(),
+);
+
+final SODIUM = RDIAndTULTable(
+  RDITable(
+    [110, 370, 800, 1000],
+    [1200, 1500, 1500, 1500, 1500, 1500],
+    [1200, 1500, 1500, 1500, 1500, 1500],
+    [1500, 1500, 15000],
+    [1500, 1500, 15000],
+    -3,
+  ),
+  RDITable.noLimit(),
+);
+
 class RDI {
-  const RDI(this.age, this.genderData);
+  const RDI(this.age, this.genderData, this.weight);
 
   ///in years
   final double age;
   final GenderData genderData;
+  final int? weight;
 
   Food getRDI() {
     return Food(
@@ -163,7 +473,7 @@ class RDI {
       price: null,
       salt: null,
       total_kcal: null,
-      water: null,
+      water: WATER.getInterval(age, genderData),
       choline: CHOLINE.getQuantity(age, genderData, null),
       vitamins: Vitamins(
         a: VITAMIN_A.getQuantityDefaultAbsorption(age, genderData, .retinol),
@@ -172,13 +482,17 @@ class RDI {
         e: VITAMIN_E.getQuantityDefaultAbsorption(age, genderData, .e),
         k: VITAMIN_K.getQuantityDefaultAbsorption(age, genderData, .k1),
         b1: B1.getQuantity(age, genderData, null),
-        b2: null, //TODO
-        b3: null, //TODO
-        b6: null, //TODO
-        folate: null, //TODO
-        b12: null, //TODO
-        b5: null, //TODO
-        b7: null, //TODO
+        b2: B2.getQuantity(age, genderData, null),
+        b3: B3.getQuantity(age, genderData, null),
+        b6: B6.getQuantity(age, genderData, null),
+        folate: FOLATE.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantFolate,
+        ),
+        b12: B12.getQuantityDefaultAbsorption(age, genderData, .b12),
+        b5: B5.getQuantityDefaultAbsorption(age, genderData, .b5),
+        b7: B7.getQuantityDefaultAbsorption(age, genderData, .plantB7),
       ),
       minerals: Minerals(
         calcium: CALCIUM.getQuantityDefaultAbsorption(
@@ -186,17 +500,57 @@ class RDI {
           genderData,
           .plantCalcium, //TODO not sure
         ),
-        chromium: null, //TODO
-        //TODO
+        chromium: CHROMIUM.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .chromium,
+        ),
+        copper: COPPER.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantCopper,
+        ),
+        iodine: IODINE.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantIodine,
+        ),
+        iron: IRON.getQuantityDefaultAbsorption(age, genderData, .nonHemeIron),
+        magnesium: MAGNESIUM.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantMagnesium,
+        ),
+        manganese: MANGANESE.getQuantity(age, genderData, null),
+        phosphorus: PHOSPHORUS.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantPhosphorus,
+        ),
+        selenium: SELENIUM.getQuantityDefaultAbsorption(
+          age,
+          genderData,
+          .plantSelenium,
+        ),
+        zinc: ZINC.getQuantityDefaultAbsorption(age, genderData, .plantZinc),
+        potassium: POTASSIUM.getQuantity(age, genderData, null),
+        sodium: SODIUM.getQuantity(age, genderData, null),
       ),
       carbs: Carbs(sugars: Sugars()),
       lipids: Lipids(
-        omega3: Omega3(
-          //TODO EPA/DHA
-        ),
+        omega3: Omega3(),
         //TODO total
       ),
       proteins: Proteins(
+        total: weight == null
+            ? null
+            : Quantity(
+                Interval(
+                  weight!.toDouble() * MIN_PROTEIN_PER_KG_OF_BODY_WEIGHT,
+                  double.infinity,
+                ),
+                null,
+              ),
         //TODO
       ),
     );

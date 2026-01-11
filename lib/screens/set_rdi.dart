@@ -14,6 +14,7 @@ class SetRDIScreen extends StatefulWidget {
 
 class _SetRDIScreenState extends State<SetRDIScreen> {
   TextEditingController ageController = TextEditingController();
+  TextEditingController weightController = TextEditingController();
   GenderData? genderData;
 
   @override
@@ -21,6 +22,7 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
     ageController.addListener(() {
       setState(() {});
     });
+    weightController.addListener(() => setState(() {}));
     super.initState();
   }
 
@@ -84,13 +86,25 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
             keyboardType: TextInputType.numberWithOptions(decimal: true),
           ),
 
+          Text(
+            "Weight (in kg, optional, for protein minimum intake calculation)",
+          ),
+          TextField(
+            controller: weightController,
+            keyboardType: TextInputType.numberWithOptions(decimal: false),
+          ),
+
           ElevatedButton(
             onPressed:
                 double.tryParse(ageController.text) != null &&
                     genderData != null
                 ? () {
                     widget.setNewRDI(
-                      RDI(double.parse(ageController.text), genderData!),
+                      RDI(
+                        double.parse(ageController.text),
+                        genderData!,
+                        int.tryParse(weightController.text),
+                      ),
                     );
                     Navigator.pop(context);
                   }

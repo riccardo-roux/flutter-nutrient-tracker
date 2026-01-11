@@ -118,7 +118,7 @@ class Interval {
   static Interval? div(Interval? a, Interval? b) {
     if (a == null || b == null) return null;
 
-    return Interval(a.min / b.max, a.max / b.min);
+    return Interval(a.min / b.min, a.max / b.max);
   }
 
   double average() {
