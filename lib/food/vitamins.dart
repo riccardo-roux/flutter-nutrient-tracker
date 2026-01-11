@@ -96,7 +96,7 @@ class Vitamins {
       b7: Quantity.add(b7, other.b7),
       b12: Quantity.add(b12, other.b12),
       folate: Quantity.add(folate, other.folate),
-      a: a?.add(other.a),
+      a: VitaminA.add(a, other.a),
       c: Quantity.add(c, other.c),
       d: Quantity.add(d, other.d),
       e: Quantity.add(e, other.e),
@@ -213,11 +213,14 @@ class VitaminA {
     return VitaminA(Interval.times_scalar(retinol_equivalent, coef)!);
   }
 
-  VitaminA add(VitaminA? other) {
-    if (other == null) return this;
+  static VitaminA? add(VitaminA? a, VitaminA? b) {
+    if (a == null && b == null) return null;
+
+    final new_a = a ?? VitaminA(Interval.exact(0));
+    final new_b = b ?? VitaminA(Interval.exact(0));
 
     return VitaminA(
-      Interval.add(retinol_equivalent, other.retinol_equivalent)!,
+      Interval.add(new_a.retinol_equivalent, new_b.retinol_equivalent)!,
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/foods.dart';
 import 'package:flutter_nutrient_tracker/food/rdi.dart';
+import 'package:flutter_nutrient_tracker/food/units.dart';
 import 'package:flutter_nutrient_tracker/screens/add_foods.dart';
 import 'package:flutter_nutrient_tracker/components/nutrients_display.dart';
 import 'package:flutter_nutrient_tracker/screens/set_rdi.dart';
@@ -34,7 +35,11 @@ class _HomeScreenState extends State<HomeScreen> {
               final content = jsonEncode(
                 addedFoods
                     .map(
-                      (food) => {"name": food.name, "quantity": food.food.mass},
+                      (food) => {
+                        "name": food.name,
+                        "quantity": food.food.mass,
+                        "preferred_unit": food.preferredUnit,
+                      },
                     )
                     .toList(),
               );
@@ -62,12 +67,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 final element = parsed[i];
                 final String food_name = element["name"];
                 final double quantity = element["quantity"];
+                final String preferredUnit = element["preferred_unit"] ?? "g";
 
                 final food = foods[food_name];
                 if (food == null) continue; //TODO perhaps improve that
 
                 addedFoods.add(
-                  FoodWithName(food: food.for_mass(quantity), name: food_name),
+                  FoodWithName(
+                    food: food.for_mass(quantity),
+                    name: food_name,
+                    preferredUnit: preferredUnit,
+                  ),
                 );
               }
 
@@ -127,6 +137,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
           final foodName = addedFoods[index].name;
           final foodData = addedFoods[index].food;
+          String preferredUnit = addedFoods[index].preferredUnit;
+          double? preferredUnitCoef = getUnits(
+            foodData.additional_units,
+          )[preferredUnit];
+
+          if (preferredUnitCoef == null) {
+            preferredUnit = "g";
+            preferredUnitCoef = 1;
+          }
 
           return GestureDetector(
             onTap: () => Navigator.push(
@@ -140,6 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   oldFoodName: foodName,
                   oldFoodQuantity: foodData.mass,
+                  oldFoodPreferredUnit: preferredUnit,
                   rdi: rdi,
                 ),
               ),
@@ -157,7 +177,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             foodName,
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          Text("${foodData.mass}g"),
+                          Text(
+                            "${foodData.mass / preferredUnitCoef} $preferredUnit",
+                          ),
                         ],
                       ),
                       IconButton(

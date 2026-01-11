@@ -14,6 +14,14 @@ const double EGG_PRICE = 0.24;
 Food getChickenEgg(bool will_be_cooked, bool? isMale) {
   return Food(
     mass: 100,
+    additional_units: {
+      "small": 38,
+      "medium": 44,
+      "large": 50,
+      "unknown size": 50,
+      "extra large": 56,
+      "cup": 245,
+    },
     price: Interval.exact(EGG_PRICE * 100 / EGG_MASS_IN_G, 0),
     water: Interval.exact(76.3, 0),
     total_kcal: Interval.exact(140, 0),

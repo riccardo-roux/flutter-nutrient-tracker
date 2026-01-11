@@ -10,6 +10,7 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 class Food {
   Food({
     required this.mass,
+    this.additional_units,
     this.price,
     this.water,
     this.total_kcal,
@@ -34,6 +35,7 @@ class Food {
 
   Map toJson() => {
     "mass": mass,
+    "additional_units": additional_units,
     "price": price,
     "water": water,
     "total_kcal": total_kcal,
@@ -49,6 +51,7 @@ class Food {
   factory Food.fromJson(Map map) {
     return Food(
       mass: map["mass"],
+      additional_units: map["additional_units"],
       price: map["price"],
       water: map["water"],
       total_kcal: map["total_kcal"],
@@ -64,6 +67,10 @@ class Food {
 
   ///all the values are relative to that mass (in grams)
   double mass;
+
+  ///Key = unit name (e.g. 'medium egg')
+  ///Value = unit_to_gram_coef (mass_in_custom_unit * unit_to_gram_coef = mass_in_grams)
+  Map<String, double>? additional_units;
 
   ///In €
   Interval? price;
@@ -98,6 +105,7 @@ class Food {
 
     return Food(
       mass: new_mass,
+      additional_units: additional_units,
       price: Interval.times_scalar(price, coef),
       water: Interval.times_scalar(water, coef),
       total_kcal: Interval.times_scalar(total_kcal, coef),
@@ -114,6 +122,7 @@ class Food {
   Food add(Food other) {
     return Food(
       mass: mass + other.mass,
+      additional_units: additional_units,
       price: Interval.add(price, other.price),
       water: Interval.add(water, other.water),
       total_kcal: Interval.add(total_kcal, other.total_kcal),
@@ -129,8 +138,13 @@ class Food {
 }
 
 class FoodWithName {
-  FoodWithName({required this.food, required this.name});
+  FoodWithName({
+    required this.food,
+    required this.name,
+    required this.preferredUnit,
+  });
 
   final Food food;
   final String name;
+  final String preferredUnit;
 }

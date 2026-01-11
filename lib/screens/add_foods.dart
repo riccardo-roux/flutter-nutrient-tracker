@@ -3,6 +3,7 @@ import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/foods.dart';
 import 'package:flutter_nutrient_tracker/components/nutrients_display.dart';
 import 'package:flutter_nutrient_tracker/food/rdi.dart';
+import 'package:flutter_nutrient_tracker/food/units.dart';
 
 class AddFoodsScreen extends StatefulWidget {
   const AddFoodsScreen({
@@ -10,6 +11,7 @@ class AddFoodsScreen extends StatefulWidget {
     required this.addFood,
     this.oldFoodName,
     this.oldFoodQuantity,
+    this.oldFoodPreferredUnit,
     this.rdi,
   });
 
@@ -17,6 +19,7 @@ class AddFoodsScreen extends StatefulWidget {
 
   final String? oldFoodName;
   final double? oldFoodQuantity;
+  final String? oldFoodPreferredUnit;
   final RDI? rdi;
 
   @override
@@ -28,12 +31,35 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
 
   TextEditingController quantityController = TextEditingController();
 
+  String selectedUnit = "g";
+
+  Map<String, Food> getFoodsSub() {
+    return getFoods(widget.rdi?.genderData == .male);
+  }
+
+  Map<String, double> getUnitsSub() {
+    final foods = getFoodsSub();
+
+    return getUnits(foods[selectedFoodId]?.additional_units);
+  }
+
   @override
   void initState() {
     setState(() {
+      if (widget.oldFoodPreferredUnit != null) {
+        selectedUnit = widget.oldFoodPreferredUnit!;
+      }
+
       selectedFoodId = widget.oldFoodName;
       if (widget.oldFoodQuantity != null) {
-        quantityController.text = widget.oldFoodQuantity.toString();
+        final units = getUnitsSub();
+        final coef = units[selectedUnit];
+        if (coef == null) {
+          selectedUnit = "g";
+          quantityController.text = widget.oldFoodQuantity.toString();
+        } else {
+          quantityController.text = (widget.oldFoodQuantity! / coef).toString();
+        }
       }
     });
     quantityController.addListener(() {
@@ -44,7 +70,11 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final foods = getFoods(widget.rdi?.genderData == .male);
+    final foods = getFoodsSub();
+
+    final units = getUnitsSub();
+
+    final currentUnitCoef = units[selectedUnit]!;
 
     return Scaffold(
       appBar: AppBar(
@@ -88,7 +118,22 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
                     ),
                   ),
                 ),
-                Text("g"),
+                DropdownButton<String>(
+                  items: units.entries.map((entry) {
+                    return DropdownMenuItem<String>(
+                      value: entry.key,
+                      child: Text(entry.key),
+                    );
+                  }).toList(),
+                  value: selectedUnit,
+                  onChanged: (new_value) {
+                    if (new_value == null) return;
+
+                    setState(() {
+                      selectedUnit = new_value;
+                    });
+                  },
+                ),
               ],
             );
           }
@@ -97,7 +142,8 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
             if (selectedFoodId != null) {
               return NutrientsDisplay(
                 food: foods[selectedFoodId]!.for_mass(
-                  double.tryParse(quantityController.text) ?? 0,
+                  (double.tryParse(quantityController.text) ?? 0) *
+                      currentUnitCoef,
                 ),
                 rdi: widget.rdi,
               );
@@ -116,9 +162,11 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
                       widget.addFood(
                         FoodWithName(
                           food: food.for_mass(
-                            double.tryParse(quantityController.text) ?? 0,
+                            (double.tryParse(quantityController.text) ?? 0) *
+                                currentUnitCoef,
                           ),
                           name: selectedFoodId!,
+                          preferredUnit: selectedUnit,
                         ),
                       );
 
