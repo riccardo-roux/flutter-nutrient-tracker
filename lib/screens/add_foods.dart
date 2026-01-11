@@ -81,111 +81,107 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text("Add food"),
       ),
-      //TODO improve that
-      body: ListView.builder(
-        shrinkWrap: true,
-        itemCount: foods.length + 3,
-        itemBuilder: (context, index) {
-          if (index < foods.length) {
-            final item = foods.entries.elementAt(index);
-            return GestureDetector(
-              onTap: () {
-                setState(() {
-                  if (selectedFoodId == item.key) {
-                    selectedFoodId = null;
-                  } else {
-                    selectedFoodId = item.key;
-                  }
-                });
-              },
-              child: Container(
-                padding: EdgeInsets.all(10),
-                color: selectedFoodId == item.key ? Colors.blue : null,
-                child: Column(
-                  children: [
-                    Text(
-                      item.key,
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }
-
-          if (index == foods.length) {
-            return Row(
-              spacing: 5,
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: quantityController,
-                    decoration: InputDecoration(hint: Text("Quantity")),
-                    keyboardType: TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                  ),
-                ),
-                DropdownButton<String>(
-                  items: units.entries.map((entry) {
-                    return DropdownMenuItem<String>(
-                      value: entry.key,
-                      child: Text(entry.key),
-                    );
-                  }).toList(),
-                  value: selectedUnit,
-                  onChanged: (new_value) {
-                    if (new_value == null) return;
-
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: foods.length,
+              itemBuilder: (context, index) {
+                final item = foods.entries.elementAt(index);
+                return GestureDetector(
+                  onTap: () {
                     setState(() {
-                      selectedUnit = new_value;
+                      if (selectedFoodId == item.key) {
+                        selectedFoodId = null;
+                      } else {
+                        selectedFoodId = item.key;
+                      }
                     });
                   },
-                ),
-              ],
-            );
-          }
-
-          if (index == foods.length + 1) {
-            if (selectedFoodId != null) {
-              return NutrientsDisplay(
-                food: foods[selectedFoodId]!.for_mass(
-                  (double.tryParse(quantityController.text) ?? 0) *
-                      currentUnitCoef,
-                ),
-                rdi: widget.rdi,
-              );
-            }
-          }
-
-          if (index == foods.length + 2) {
-            return TextButton(
-              onPressed: selectedFoodId == null
-                  ? null
-                  : () {
-                      final food = foods[selectedFoodId];
-
-                      if (food == null) return;
-
-                      widget.addFood(
-                        FoodWithName(
-                          food: food.for_mass(
-                            (double.tryParse(quantityController.text) ?? 0) *
-                                currentUnitCoef,
-                          ),
-                          name: selectedFoodId!,
-                          preferredUnit: selectedUnit,
+                  child: Container(
+                    padding: EdgeInsets.all(10),
+                    color: selectedFoodId == item.key ? Colors.blue : null,
+                    child: Column(
+                      children: [
+                        Text(
+                          item.key,
+                          style: TextStyle(fontWeight: FontWeight.bold),
                         ),
-                      );
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
 
-                      Navigator.pop(context);
-                    },
-              child: Text("OK"),
-            );
-          }
+          Row(
+            spacing: 5,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: quantityController,
+                  decoration: InputDecoration(hint: Text("Quantity")),
+                  keyboardType: TextInputType.numberWithOptions(decimal: true),
+                ),
+              ),
+              DropdownButton<String>(
+                items: units.entries.map((entry) {
+                  return DropdownMenuItem<String>(
+                    value: entry.key,
+                    child: Text(entry.key),
+                  );
+                }).toList(),
+                value: selectedUnit,
+                onChanged: (new_value) {
+                  if (new_value == null) return;
 
-          return null;
-        },
+                  setState(() {
+                    selectedUnit = new_value;
+                  });
+                },
+              ),
+            ],
+          ),
+
+          if (selectedFoodId != null)
+            Expanded(
+              child: SingleChildScrollView(
+                child: NutrientsDisplay(
+                  food: foods[selectedFoodId]!.for_mass(
+                    (double.tryParse(quantityController.text) ?? 0) *
+                        currentUnitCoef,
+                  ),
+                  rdi: widget.rdi,
+                ),
+              ),
+            ),
+
+          TextButton(
+            onPressed: selectedFoodId == null
+                ? null
+                : () {
+                    final food = foods[selectedFoodId];
+
+                    if (food == null) return;
+
+                    widget.addFood(
+                      FoodWithName(
+                        food: food.for_mass(
+                          (double.tryParse(quantityController.text) ?? 0) *
+                              currentUnitCoef,
+                        ),
+                        name: selectedFoodId!,
+                        preferredUnit: selectedUnit,
+                      ),
+                    );
+
+                    Navigator.pop(context);
+                  },
+            child: Text("OK"),
+          ),
+        ],
       ),
     );
   }

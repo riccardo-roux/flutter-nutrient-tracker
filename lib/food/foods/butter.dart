@@ -58,7 +58,7 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
       magnesium: Quantity.defaultAbsorptionExact(2.63, .animalMagnesium, -3),
       manganese: Quantity(Interval.withPowerOfTen(0, 0.04, -3), null),
       phosphorus: Quantity.defaultAbsorptionExact(23.8, .animalPhosphorus, -3),
-      potassium: Quantity.exact_value(36.1, null),
+      potassium: Quantity.exact_value(36.1, null, -3),
       selenium: Quantity.defaultAbsorption(
         Interval.withPowerOfTen(0, 2, -6),
         .animalSelenium,
