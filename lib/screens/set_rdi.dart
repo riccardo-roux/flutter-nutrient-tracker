@@ -20,6 +20,18 @@ class _SetRDIScreenState extends State<SetRDIScreen> {
 
   @override
   void initState() {
+    if (widget.oldRDI != null) {
+      final oldRDI = widget.oldRDI!;
+      setState(() {
+        ageController.text = oldRDI.age.toString();
+        if (oldRDI.weight != null) {
+          weightController.text = oldRDI.weight.toString();
+        }
+        genderData = oldRDI.genderData;
+        proneToKidneyStones = oldRDI.proneToKidneyStones;
+      });
+    }
+
     ageController.addListener(() {
       setState(() {});
     });
