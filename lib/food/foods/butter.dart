@@ -28,7 +28,9 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
       b7: null,
       b12: Quantity.defaultAbsorptionExact(0.1, .b12, -6),
       folate: Quantity.defaultAbsorptionExact(0.85, .animalFolate, -6),
-      a: VitaminA(Interval.exact(900, -6)).addBetaCarotene(Interval.exact(329)),
+      a: VitaminA(
+        Interval.exact(900, -6),
+      ).addBetaCarotene(Interval.exact(329, -6)),
       c: Quantity.exact_value(0, null),
       d: Quantity.add(
         Quantity.defaultAbsorption(Interval.withPowerOfTen(0, 0.5, -6), .d2),

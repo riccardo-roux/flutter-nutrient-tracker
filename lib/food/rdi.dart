@@ -104,7 +104,7 @@ const VITAMIN_D = RDIAndTULTable(
   ),
 );
 
-const VITAMIN_E = RDIAndTULTable(
+final VITAMIN_E = RDIAndTULTable(
   RDITable(
     [4, 5, 6, 7],
     [11, 15, 15, 15, 15, 15],
@@ -113,14 +113,7 @@ const VITAMIN_E = RDIAndTULTable(
     [19, 19, 19],
     -3,
   ),
-  RDITable(
-    [double.infinity, double.infinity, 200, 300],
-    [600, 800, 1000, 1000, 1000, 1000],
-    [600, 800, 1000, 1000, 1000, 1000],
-    [800, 1000, 1000],
-    [800, 1000, 1000],
-    -3,
-  ),
+  RDITable.noLimit(),
 );
 
 final VITAMIN_K = RDIAndTULTable(
@@ -159,7 +152,7 @@ final B2 = RDIAndTULTable(
   RDITable.noLimit(),
 );
 
-const B3 = RDIAndTULTable(
+final B3 = RDIAndTULTable(
   RDITable(
     [2, 4, 6, 8],
     [12, 16, 16, 16, 16, 16],
@@ -168,14 +161,7 @@ const B3 = RDIAndTULTable(
     [17, 17, 17],
     -3,
   ),
-  RDITable(
-    [double.infinity, double.infinity, 10, 15],
-    [20, 30, 35, 35, 35, 35],
-    [20, 30, 35, 35, 35, 35],
-    [30, 35, 35],
-    [30, 35, 35],
-    -3,
-  ),
+  RDITable.noLimit(),
 );
 
 const B6 = RDIAndTULTable(
@@ -197,7 +183,7 @@ const B6 = RDIAndTULTable(
   ),
 );
 
-const FOLATE = RDIAndTULTable(
+final FOLATE = RDIAndTULTable(
   RDITable(
     [65, 80, 150, 200],
     [300, 400, 400, 400, 400, 400],
@@ -206,14 +192,7 @@ const FOLATE = RDIAndTULTable(
     [500, 500, 500],
     -6,
   ),
-  RDITable(
-    [double.infinity, double.infinity, 300, 400],
-    [600, 800, 1000, 1000, 1000, 1000],
-    [600, 800, 1000, 1000, 1000, 1000],
-    [800, 1000, 1000],
-    [800, 1000, 1000],
-    -6,
-  ),
+  RDITable.noLimit(),
 );
 
 final B12 = RDIAndTULTable(
@@ -340,7 +319,7 @@ const IRON = RDIAndTULTable(
   ),
 );
 
-const MAGNESIUM = RDIAndTULTable(
+final MAGNESIUM = RDIAndTULTable(
   RDITable(
     [30, 75, 80, 130],
     [240, 410, 400, 420, 420, 420],
@@ -349,14 +328,7 @@ const MAGNESIUM = RDIAndTULTable(
     [360, 310, 320],
     -3,
   ),
-  RDITable(
-    [double.infinity, double.infinity, 65, 110],
-    [350, 350, 350, 350, 350, 350],
-    [350, 350, 350, 350, 350, 350],
-    [350, 350, 350],
-    [350, 350, 350],
-    -3,
-  ),
+  RDITable.noLimit(),
 );
 
 const MANGANESE = RDIAndTULTable(
