@@ -4,7 +4,7 @@ import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/foods/beef.dart';
 import 'package:flutter_nutrient_tracker/food/foods/broccoli.dart';
 import 'package:flutter_nutrient_tracker/food/foods/butter.dart';
-import 'package:flutter_nutrient_tracker/food/foods/chicken.dart';
+import 'package:flutter_nutrient_tracker/food/foods/chicken_egg.dart';
 import 'package:flutter_nutrient_tracker/food/foods/extra_virgin_olive_oil.dart';
 import 'package:flutter_nutrient_tracker/food/foods/sardine.dart';
 

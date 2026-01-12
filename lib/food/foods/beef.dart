@@ -7,6 +7,8 @@ import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
+//https://ciqual.anses.fr/#/aliments/6254/beef-minced-steak-15%-fat-raw
+
 Food getRaw85PercentLeanGroundBeef(bool? isMale) {
   return Food(
     mass: 100,

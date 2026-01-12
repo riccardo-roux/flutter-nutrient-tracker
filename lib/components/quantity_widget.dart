@@ -66,8 +66,16 @@ class _QuantityWidgetState extends State<QuantityWidget> {
           100 / widget.rdiTarget!.value.max,
         )!;
 
-        final tulMinColor = tulPercentage.min >= 100 ? Colors.red : null;
-        final tulMaxColor = tulPercentage.max >= 100 ? Colors.red : null;
+        final tulMinColor = tulPercentage.min >= 100
+            ? Colors.red
+            : widget.rdiTarget?.value.min == 0
+            ? Colors.green
+            : null;
+        final tulMaxColor = tulPercentage.max >= 100
+            ? Colors.red
+            : widget.rdiTarget?.value.min == 0
+            ? Colors.green
+            : null;
 
         tulPercentageWidget = Text.rich(
           TextSpan(

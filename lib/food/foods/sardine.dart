@@ -9,11 +9,17 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 
 //https://ciqual.anses.fr/#/aliments/26040/european-pilchard-or-sardine-in-olive-oil-canned-drained
 
+const CAN_MASS = 135.0;
+const CAN_PRICE_PER_KG = 11.0;
+
+const DRAINED_CAN_MASS = 95.0;
+const DRAINED_CAN_PRICE_PER_KG = CAN_PRICE_PER_KG * CAN_MASS / DRAINED_CAN_MASS;
+
 Food getSardineCannedInOliveOilDrained(bool? isMale) {
   return Food(
     mass: 100,
     additional_units: {"drained can": 95},
-    price: Interval.exact(1.1),
+    price: Interval.exact(DRAINED_CAN_PRICE_PER_KG * DRAINED_CAN_MASS / 1000),
     water: Interval.exact(60.9),
     total_kcal: Interval.exact(224),
     salt: Interval(0.3, 1.8),
@@ -22,7 +28,7 @@ Food getSardineCannedInOliveOilDrained(bool? isMale) {
     proteins: Proteins(total: Quantity(Interval(18.2, 26.7), null)),
     carbs: Carbs(net: Interval(0, 0.22), sugars: Sugars.zero()),
     lipids: Lipids(
-      total: Interval(7, 21),
+      total: Interval(6.3, 21),
       saturated: Interval(0.45, 5.7),
       monounsaturated: Interval(2.89, 11.6),
       polyunsaturated: Interval(1, 5.3),
@@ -43,21 +49,12 @@ Food getSardineCannedInOliveOilDrained(bool? isMale) {
       phosphorus: Quantity.defaultAbsorptionExact(457, .animalPhosphorus, -3),
       potassium: Quantity.exact_value(412, null, -3),
       selenium: Quantity.defaultAbsorptionExact(42.3, .animalSelenium, -6),
-      sodium: Quantity.exact(
-        291,
-        1,
-        -3,
-      ), //TODO not sure of the sodium absorption
+      sodium: Quantity.exact_value(291, null, -3),
       zinc: Quantity.defaultAbsorptionExact(1.8, .animalZinc, -3),
     ),
     vitamins: Vitamins(
-      a: VitaminA(
-        Interval.exact(16, -6),
-      ), //TODO not sure because it says < 16, with no minimum or average
-      d: Quantity.defaultAbsorption(
-        Interval.withPowerOfTen(10.3, 20.4, -6),
-        .d3,
-      ),
+      a: VitaminA(Interval.exact(8, -6)),
+      d: Quantity.defaultAbsorption(Interval.exact(10.2, -6), .d3),
       e: Quantity.defaultAbsorptionExact(2.43, .e, -3),
       k: Quantity.defaultAbsorptionExact(4.3, .k1, -6),
       c: Quantity.exact_value(0, null),

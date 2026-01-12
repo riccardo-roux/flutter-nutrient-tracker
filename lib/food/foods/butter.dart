@@ -7,6 +7,8 @@ import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
+//https://ciqual.anses.fr/#/aliments/16400/butter-80%-fat-minimum-unsalted
+
 Food getUnsalted80PercentFatButter(bool? isMale) {
   return Food(
     mass: 100,
@@ -26,7 +28,7 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
       b7: null,
       b12: Quantity.defaultAbsorptionExact(0.1, .b12, -6),
       folate: Quantity.defaultAbsorptionExact(0.85, .animalFolate, -6),
-      a: VitaminA(Interval.exact(927, -6)),
+      a: VitaminA(Interval.exact(900, -6)).addBetaCarotene(Interval.exact(329)),
       c: Quantity.exact_value(0, null),
       d: Quantity.add(
         Quantity.defaultAbsorption(Interval.withPowerOfTen(0, 0.5, -6), .d2),
@@ -74,7 +76,7 @@ Food getUnsalted80PercentFatButter(bool? isMale) {
       fibers: Interval.exact(0),
       net: Interval.exact(0.71),
       starch: Interval.exact(0),
-      sugars: Sugars.zero()..lactose = Interval(0.71, 0.72),
+      sugars: Sugars.zero()..lactose = Interval.exact(0.71),
     ),
     lipids: Lipids(
       cholesterol: Interval.exact(235, -3),

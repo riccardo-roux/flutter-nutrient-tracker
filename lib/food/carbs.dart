@@ -6,6 +6,14 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 class Carbs {
   Carbs({this.fibers, this.net, this.starch, required this.sugars});
 
+  Carbs.zero()
+    : this(
+        fibers: Interval.zero(),
+        net: Interval.zero(),
+        starch: Interval.zero(),
+        sugars: Sugars.zero(),
+      );
+
   static const double CALORIES_PER_G = 4;
 
   Map toJson() => {

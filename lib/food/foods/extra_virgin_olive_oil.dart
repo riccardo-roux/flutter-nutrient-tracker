@@ -3,20 +3,21 @@ import 'package:flutter_nutrient_tracker/food/food.dart';
 import 'package:flutter_nutrient_tracker/food/lipids.dart';
 import 'package:flutter_nutrient_tracker/food/minerals.dart';
 import 'package:flutter_nutrient_tracker/food/proteins.dart';
-import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
+
+//https://ciqual.anses.fr/#/aliments/17270/olive-oil-extra-virgin
 
 Food getExtraVirginOliveOil(bool? isMale) {
   return Food(
     mass: 100,
-    additional_units: null,
+    additional_units: {"tbsp": 13},
     price: Interval.exact(0.9),
     water: Interval.exact(0.1),
     total_kcal: Interval.exact(899),
     salt: Interval(0, 0.013),
     choline: null,
-    oxalates: Interval.zero(),
+    oxalates: Interval.withPowerOfTen(0, 1, -3),
     vitamins: Vitamins(
       b1: Quantity.zero(),
       b2: Quantity.zero(),
@@ -70,12 +71,7 @@ Food getExtraVirginOliveOil(bool? isMale) {
         .plantZinc,
       ),
     ),
-    carbs: Carbs(
-      fibers: Interval.zero(),
-      net: Interval.zero(),
-      starch: Interval.zero(),
-      sugars: Sugars.zero(),
-    ),
+    carbs: Carbs.zero(),
     lipids: Lipids(
       cholesterol: Interval.zero(),
       total: Interval.exact(99.9),

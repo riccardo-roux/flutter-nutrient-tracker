@@ -7,7 +7,9 @@ import 'package:flutter_nutrient_tracker/food/sugars.dart';
 import 'package:flutter_nutrient_tracker/food/vitamins.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
-const double EGG_MASS_IN_G = 50;
+//https://ciqual.anses.fr/#/aliments/22000/egg-raw
+
+const double EGG_MASS_IN_G = 44;
 const double EGG_PRICE = 0.24;
 
 ///The will_be_cooked argument only affects the absorption here
@@ -34,6 +36,7 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
       b3: Quantity(Interval.withPowerOfTen(70, 80, -6), null),
       b5: Quantity(Interval.withPowerOfTen(1.4, 1.7, -3), null),
       b6: Quantity(Interval.withPowerOfTen(160, 190, -6), null),
+      b7: null,
       b12: Quantity(Interval.withPowerOfTen(0.65, 1.2, -6), null),
       folate: Quantity(Interval.exact(47, -6), null),
       a: VitaminA(Interval.withPowerOfTen(139, 187, -6)),
@@ -48,9 +51,9 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
     minerals: Minerals(
       calcium: Quantity(Interval.withPowerOfTen(54.2, 92.8, -3), null),
       copper: Quantity(Interval.withPowerOfTen(48, 61, -6), null),
-      iron: Quantity(
+      iron: Quantity.defaultAbsorption(
         Interval.withPowerOfTen(1.63, 1.93, -3),
-        NON_HEME_IRON_ABSORPTION,
+        .nonHemeIron,
       ),
       iodine: Quantity(Interval.withPowerOfTen(17, 53, -6), null),
       magnesium: Quantity(Interval.withPowerOfTen(10.4, 11.7, -3), null),
@@ -63,9 +66,9 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
     ),
     carbs: Carbs(
       fibers: Interval.exact(0, 0),
-      net: Interval(0.06, 0.12),
+      net: Interval(0, 0.12),
       starch: Interval.exact(0, 0),
-      sugars: Sugars.zero()..glucose = Interval(0.06, 0.12),
+      sugars: Sugars.zero()..glucose = Interval(0, 0.12),
     ),
     lipids: Lipids(
       cholesterol: Interval.withPowerOfTen(344, 405, -3),
@@ -83,7 +86,7 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
     proteins: Proteins(
       total: Quantity(
         Interval(11.8, 13.1),
-        will_be_cooked ? Interval.exact(0.90, 0) : Interval(0.50, 0.60),
+        will_be_cooked ? Interval.exact(0.90) : Interval(0.50, 0.60),
       ),
     ),
   );

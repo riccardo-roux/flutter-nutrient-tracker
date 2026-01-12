@@ -54,9 +54,9 @@ Food getFrozenBroccoli(bool? isMale) {
       starch: Interval.zero(),
       sugars: Sugars(
         total: Interval(1, 1.47),
-        fructose: Interval(0.52, 0.9),
+        fructose: Interval(0.1, 0.9),
         galactose: null,
-        glucose: Interval(0.49, 0.8),
+        glucose: Interval(0.2, 0.8),
         lactose: null,
         maltose: Interval(0, 0.3),
         sucrose: Interval(0.23, 0.5),
