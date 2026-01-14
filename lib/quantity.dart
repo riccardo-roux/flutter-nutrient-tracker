@@ -59,15 +59,14 @@ class Quantity {
       final new_raw = Interval.add(a.value, b.value)!;
       final new_absorbed = Interval.add(a.absorbed(), b.absorbed());
 
-      final min_absorption = (new_absorbed?.min ?? 0) / (new_raw.min);
-      final max_absorption = (new_absorbed?.max ?? 0) / (new_raw.max);
+      final absorption1 = (new_absorbed?.min ?? 0) / (new_raw.min);
+      final absorption2 = (new_absorbed?.max ?? 0) / (new_raw.max);
 
-      final result = Quantity(
-        new_raw,
-        Interval(min_absorption, max_absorption),
-      );
+      if (absorption1 <= absorption2) {
+        return Quantity(new_raw, Interval(absorption1, absorption2));
+      }
 
-      return result;
+      return Quantity(new_raw, Interval(absorption2, absorption1));
     }
 
     if (a != null) return a;
