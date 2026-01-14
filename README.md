@@ -20,3 +20,4 @@
 - [x] Ability to specify an absorption interval/value for each nutrient in each food
 - [x] Price
 - [ ] Add a lot of food data
+- [ ] May be a good idea to bulk download data from https://fdc.nal.usda.gov/download-datasets in JSON/CSV format and extract data into the app programmatically
