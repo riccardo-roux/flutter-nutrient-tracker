@@ -1,4 +1,4 @@
-import 'dart:math';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_nutrient_tracker/food/absorption.dart';
@@ -55,16 +55,35 @@ class Quantity {
   static Quantity? add(Quantity? a, Quantity? b) {
     if (a == null && b == null) return null;
 
-    final new_raw = Interval.add(a?.value, b?.value)!;
-    final new_absorbed = Interval.add(a?.absorbed(), b?.absorbed());
+    if (a != null && b != null) {
+      final new_raw = Interval.add(a.value, b.value)!;
+      final new_absorbed = Interval.add(a.absorbed(), b.absorbed());
 
-    return Quantity(new_raw, Interval.div(new_absorbed, new_raw));
+      final min_absorption = (new_absorbed?.min ?? 0) / (new_raw.min);
+      final max_absorption = (new_absorbed?.max ?? 0) / (new_raw.max);
+
+      final result = Quantity(
+        new_raw,
+        Interval(min_absorption, max_absorption),
+      );
+
+      return result;
+    }
+
+    if (a != null) return a;
+
+    return b;
   }
 
   static Quantity? times_scalar(Quantity? a, double coef) {
     if (a == null) return null;
 
     return Quantity(Interval.times_scalar(a.value, coef)!, a.absorption);
+  }
+
+  @override
+  String toString() {
+    return "Value = $value - Absorption = $absorption";
   }
 }
 
@@ -73,10 +92,10 @@ class Interval {
   const Interval(this.min, this.max);
 
   Interval.withPowerOfTen(double min, double max, int powerOfTen)
-    : this(min * pow(10, powerOfTen), max * pow(10, powerOfTen));
+    : this(min * math.pow(10, powerOfTen), max * math.pow(10, powerOfTen));
 
   Interval.exact(double value, [int powerOfTen = 0])
-    : this(value * pow(10, powerOfTen), value * pow(10, powerOfTen));
+    : this(value * math.pow(10, powerOfTen), value * math.pow(10, powerOfTen));
 
   Interval.zero() : this(0, 0);
 
@@ -119,10 +138,11 @@ class Interval {
     return Interval(a.min * b.min, a.max * b.max);
   }
 
+  ///DO NOT USE FOR VALUES LINKED TOGETHER SUCH AS VALUE AND ITS ABSORPTION
   static Interval? div(Interval? a, Interval? b) {
     if (a == null || b == null) return null;
 
-    return Interval(a.min / b.min, a.max / b.max);
+    return Interval(a.min / b.max, a.max / b.min);
   }
 
   double average() {
