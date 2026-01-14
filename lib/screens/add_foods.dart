@@ -147,6 +147,7 @@ class _AddFoodsScreenState extends State<AddFoodsScreen> {
 
           if (selectedFoodId != null)
             Expanded(
+              flex: 2,
               child: SingleChildScrollView(
                 child: NutrientsDisplay(
                   food: foods[selectedFoodId]!.for_mass(
