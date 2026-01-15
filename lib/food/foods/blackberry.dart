@@ -41,7 +41,7 @@ Food getFrozenBlackberry(bool? isMale) {
       iron: Quantity.defaultAbsorptionExact(0.8, .nonHemeIron, -3),
       iodine: null,
       magnesium: Quantity.defaultAbsorptionExact(22, .plantMagnesium, -3),
-      manganese: Quantity.exact_value(1.22, null),
+      manganese: Quantity.exact_value(1.22, null, -3),
       phosphorus: Quantity.defaultAbsorptionExact(30, .plantPhosphorus, -3),
       potassium: Quantity.exact_value(140, null, -3),
       selenium: null,
