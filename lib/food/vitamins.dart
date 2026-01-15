@@ -229,37 +229,3 @@ class VitaminA {
     );
   }
 }
-
-class Folate {
-  const Folate(this.quantity);
-
-  Folate.animal({required double min_mcg, double? max_mcg})
-    : this(
-        Quantity.defaultAbsorption(
-          Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
-          .animalFolate,
-        ),
-      );
-
-  Folate.plant({required double min_mcg, double? max_mcg})
-    : this(
-        Quantity.defaultAbsorption(
-          Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
-          .plantFolate,
-        ),
-      );
-
-  Folate.withCustomAbsorption({
-    required double min_mcg,
-    double? max_mcg,
-    required double min_absorption,
-    double? max_absorption,
-  }) : this(
-         Quantity(
-           Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
-           Interval(min_absorption, max_absorption ?? min_absorption),
-         ),
-       );
-
-  final Quantity quantity;
-}
