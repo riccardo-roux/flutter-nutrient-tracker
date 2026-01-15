@@ -1,9 +1,6 @@
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 enum AbsorptionData {
-  ///in animal-based foods
-  retinol,
-
   ///in plant-based foods
   d2,
 
@@ -41,8 +38,6 @@ enum AbsorptionData {
 
 Interval getDefaultAbsorption(AbsorptionData data) {
   switch (data) {
-    case .retinol:
-      return Interval.exact(0.8);
     case .hemeIron:
       return Interval(0.15, 0.35);
     case .nonHemeIron:

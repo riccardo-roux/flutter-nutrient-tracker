@@ -29,7 +29,7 @@ class Vitamins {
     "b7": b7,
     "b12": b12,
     "folate": folate,
-    "a": a,
+    "a": a?.getQuantity(),
     "c": c,
     "d": d,
     "e": e,
@@ -46,7 +46,7 @@ class Vitamins {
       b7: map["b7"],
       b12: map["b12"],
       folate: map["folate"],
-      a: map["a"],
+      a: VitaminA(map["a"]),
       c: map["c"],
       d: map["d"],
       e: map["e"],
@@ -202,11 +202,12 @@ class VitaminA {
     : this(Interval.times_scalar(value, BETA_CAROTENE_TO_RETINOL_COEF)!);
 
   static const BETA_CAROTENE_TO_RETINOL_COEF = 1.0 / 12.0;
+  static final RETINOL_ABSORPTION = Interval.exact(0.8);
 
   final Interval retinol_equivalent;
 
   Quantity getQuantity() {
-    return Quantity.defaultAbsorption(retinol_equivalent, .retinol);
+    return Quantity(retinol_equivalent, RETINOL_ABSORPTION);
   }
 
   VitaminA times_scalar(double coef) {
@@ -214,14 +215,9 @@ class VitaminA {
   }
 
   static VitaminA? add(VitaminA? a, VitaminA? b) {
-    if (a == null && b == null) return null;
+    final sum = Interval.add(a?.retinol_equivalent, b?.retinol_equivalent);
 
-    final new_a = a ?? VitaminA(Interval.exact(0));
-    final new_b = b ?? VitaminA(Interval.exact(0));
-
-    return VitaminA(
-      Interval.add(new_a.retinol_equivalent, new_b.retinol_equivalent)!,
-    );
+    return sum == null ? null : VitaminA(sum);
   }
 
   VitaminA addBetaCarotene(Interval value) {
@@ -232,4 +228,38 @@ class VitaminA {
       )!,
     );
   }
+}
+
+class Folate {
+  const Folate(this.quantity);
+
+  Folate.animal({required double min_mcg, double? max_mcg})
+    : this(
+        Quantity.defaultAbsorption(
+          Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
+          .animalFolate,
+        ),
+      );
+
+  Folate.plant({required double min_mcg, double? max_mcg})
+    : this(
+        Quantity.defaultAbsorption(
+          Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
+          .plantFolate,
+        ),
+      );
+
+  Folate.withCustomAbsorption({
+    required double min_mcg,
+    double? max_mcg,
+    required double min_absorption,
+    double? max_absorption,
+  }) : this(
+         Quantity(
+           Interval.withPowerOfTen(min_mcg, max_mcg ?? min_mcg, -6),
+           Interval(min_absorption, max_absorption ?? min_absorption),
+         ),
+       );
+
+  final Quantity quantity;
 }
