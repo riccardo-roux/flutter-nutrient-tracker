@@ -77,7 +77,7 @@ class _IntervalProgressBarState extends State<IntervalProgressBar> {
         ? constraints.max
         : constraints.min;
 
-    final textToDisplay = value.max >= constraints.max
+    final textToDisplay = constraints.min == 0 || value.max >= constraints.max
         ? "% of TUL"
         : "% of RDI";
 
