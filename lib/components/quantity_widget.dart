@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide Interval;
+import 'package:flutter_nutrient_tracker/components/interval_progress_bar.dart';
 import 'package:flutter_nutrient_tracker/quantity.dart';
 
 class QuantityWidget extends StatefulWidget {
@@ -22,93 +23,55 @@ class QuantityWidget extends StatefulWidget {
 class _QuantityWidgetState extends State<QuantityWidget> {
   @override
   Widget build(BuildContext context) {
-    Widget quantity_widget;
-
-    Quantity new_quantity =
-        widget.quantity ?? Quantity.exact_value(double.infinity, null, 0);
-    String unit = widget.unit;
-
-    Text? rdiPercentageWidget;
-    Text? tulPercentageWidget;
-
-    if (widget.rdiTarget == null) {
-      rdiPercentageWidget = null;
-    } else if (widget.quantity == null) {
-      rdiPercentageWidget = Text(
-        "? % of the RDI",
-        style: TextStyle(color: Colors.grey),
-      );
-    } else {
-      final rdiPercentage = Interval.times_scalar(
-        widget.quantity!.value,
-        100 / widget.rdiTarget!.value.min,
-      )!;
-
-      if (widget.rdiTarget!.value.min > 0) {
-        final rdiMinColor = rdiPercentage.min >= 100 ? Colors.green : null;
-        final rdiMaxColor = rdiPercentage.max >= 100 ? Colors.green : null;
-
-        rdiPercentageWidget = Text.rich(
-          TextSpan(
-            children:
-                rdiPercentage.toTextSpans(
-                  minColor: rdiMinColor,
-                  maxColor: rdiMaxColor,
-                ) +
-                [TextSpan(text: " % of the RDI")],
-          ),
-        );
-      }
-
-      if (widget.rdiTarget!.value.max < double.infinity) {
-        final tulPercentage = Interval.times_scalar(
-          widget.quantity!.value,
-          100 / widget.rdiTarget!.value.max,
-        )!;
-
-        final tulMinColor = tulPercentage.min >= 100
-            ? Colors.red
-            : widget.rdiTarget?.value.min == 0
-            ? Colors.green
-            : null;
-        final tulMaxColor = tulPercentage.max >= 100
-            ? Colors.red
-            : widget.rdiTarget?.value.min == 0
-            ? Colors.green
-            : null;
-
-        tulPercentageWidget = Text.rich(
-          TextSpan(
-            children:
-                tulPercentage.toTextSpans(
-                  minColor: tulMinColor,
-                  maxColor: tulMaxColor,
-                ) +
-                [TextSpan(text: " % of the TUL")],
-          ),
-        );
-      }
-    }
-
-    if (new_quantity.value.max < 1 && unit == "g") {
-      new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
-      unit = "mg";
-
-      if (new_quantity.value.max < 1) {
-        new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
-        unit = "μg";
-
-        if (new_quantity.value.max < 1) {
-          new_quantity = Quantity.times_scalar(new_quantity, 1000)!;
-          unit = "ng";
-        }
-      }
-    }
+    List<TextSpan> quantityText;
 
     if (widget.quantity == null) {
-      quantity_widget = Text("? $unit", style: TextStyle(color: Colors.grey));
+      quantityText = [
+        TextSpan(
+          text: "? ${widget.unit}",
+          style: TextStyle(color: Colors.grey),
+        ),
+      ];
     } else {
-      quantity_widget = Text("${new_quantity.value.toString()} $unit");
+      quantityText = [
+        TextSpan(text: widget.quantity!.value.toStringUnit(widget.unit)),
+      ];
+    }
+
+    if (widget.rdiTarget != null) {
+      final rdi = widget.rdiTarget!.value.min;
+      final tul = widget.rdiTarget!.value.max;
+
+      if (rdi == 0 && tul.isInfinite) {
+      } else if (rdi == 0) {
+        quantityText.add(
+          TextSpan(
+            text: " (max = ${Interval.exact(tul).toStringUnit(widget.unit)})",
+            style: TextStyle(
+              color: widget.quantity == null ? Colors.grey : null,
+            ),
+          ),
+        );
+      } else if (tul.isInfinite) {
+        quantityText.add(
+          TextSpan(
+            text: " (min = ${Interval.exact(rdi).toStringUnit(widget.unit)})",
+            style: TextStyle(
+              color: widget.quantity == null ? Colors.grey : null,
+            ),
+          ),
+        );
+      } else {
+        quantityText.add(
+          TextSpan(
+            text:
+                " (bounds = ${widget.rdiTarget!.value.toStringUnit(widget.unit)})",
+            style: TextStyle(
+              color: widget.quantity == null ? Colors.grey : null,
+            ),
+          ),
+        );
+      }
     }
 
     return Container(
@@ -120,15 +83,20 @@ class _QuantityWidgetState extends State<QuantityWidget> {
         children: [
           if (widget.name != null)
             Text(widget.name!, style: TextStyle(fontWeight: FontWeight.bold)),
-          quantity_widget,
+          if (widget.name == null) SizedBox(height: 5),
+          RichText(text: TextSpan(children: quantityText)),
+          SizedBox(height: 5),
 
-          if (rdiPercentageWidget != null) rdiPercentageWidget,
+          if (widget.quantity != null)
+            IntervalProgressBar(
+              value: widget.quantity!.value,
+              constraints:
+                  widget.rdiTarget?.value ?? Interval(0, double.infinity),
+            ),
 
-          if (tulPercentageWidget != null) tulPercentageWidget,
-
-          if (new_quantity.absorbed() != null)
+          if (widget.quantity?.absorbed() != null)
             Text(
-              "Absorbed : ${new_quantity.absorbed().toString()}$unit (${Interval.times_scalar(new_quantity.absorption, 100)}%)",
+              "Absorbed : ${widget.quantity!.absorbed()!.toStringUnit(widget.unit)} (${Interval.times_scalar(widget.quantity!.absorption, 100)}%)",
             ),
         ],
       ),

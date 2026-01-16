@@ -96,12 +96,33 @@ class Interval {
   Interval.exact(double value, [int powerOfTen = 0])
     : this(value * math.pow(10, powerOfTen), value * math.pow(10, powerOfTen));
 
-  Interval.zero() : this(0, 0);
+  const Interval.zero() : this(0, 0);
 
   Map<String, double> toJson() => {"min": min, "max": max};
 
   factory Interval.fromJson(Map map) {
     return Interval(map["min"], map["max"]);
+  }
+
+  String toStringUnit(String unit) {
+    Interval interval = Interval(min, max);
+
+    if (interval.max < 1 && unit == "g") {
+      interval = Interval.times_scalar(interval, 1000)!;
+      unit = "mg";
+
+      if (interval.max < 1) {
+        interval = Interval.times_scalar(interval, 1000)!;
+        unit = "μg";
+
+        if (interval.max < 1) {
+          interval = Interval.times_scalar(interval, 1000)!;
+          unit = "ng";
+        }
+      }
+    }
+
+    return "$interval $unit";
   }
 
   final double min;
