@@ -13,7 +13,7 @@ Food getRaw85PercentLeanGroundBeef(bool? isMale) {
   return Food(
     mass: 100,
     additional_units: null,
-    price: Interval.exact(1.1),
+    price: Interval(1, 1.3),
     water: Interval(64.1, 66.8),
     total_kcal: Interval.exact(215),
     salt: Interval(0.09, 0.12),

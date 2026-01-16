@@ -10,7 +10,7 @@ import 'package:flutter_nutrient_tracker/quantity.dart';
 //https://ciqual.anses.fr/#/aliments/22000/egg-raw
 
 const double EGG_MASS_IN_G = 44;
-const double EGG_PRICE = 0.24;
+const Interval EGG_PRICE = Interval(0.2, 0.3);
 
 ///The will_be_cooked argument only affects the absorption here
 Food getChickenEgg(bool will_be_cooked, bool? isMale) {
@@ -24,7 +24,7 @@ Food getChickenEgg(bool will_be_cooked, bool? isMale) {
       "extra large": 56,
       "cup": 245,
     },
-    price: Interval.exact(EGG_PRICE * 100 / EGG_MASS_IN_G, 0),
+    price: Interval.times_scalar(EGG_PRICE, 100 / EGG_MASS_IN_G),
     water: Interval.exact(76.3, 0),
     total_kcal: Interval.exact(140, 0),
     choline: Quantity.exact_value(293.8, null, -3),
