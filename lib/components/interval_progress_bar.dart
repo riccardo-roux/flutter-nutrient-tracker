@@ -22,6 +22,10 @@ class IntervalProgressBar extends StatefulWidget {
 class _IntervalProgressBarState extends State<IntervalProgressBar> {
   @override
   Widget build(BuildContext context) {
+    if (widget.constraints.min == 0 && widget.constraints.max.isInfinite) {
+      return SizedBox.shrink();
+    }
+
     return Row(
       children: [
         Expanded(
@@ -52,6 +56,8 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
   static final tooHighMaxColor = Colors.red.shade900;
 
   final Interval value;
+
+  ///Must NOT have both min = 0 and max = double.infinity simultaneously
   final Interval constraints;
 
   @override
@@ -88,7 +94,7 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
     }
 
     final refMax = constraints.max.isInfinite
-        ? (constraints.min == 0 ? 1 : constraints.min * 1.3)
+        ? constraints.min * 1.3
         : constraints.max * 1.3;
 
     //Draw max filling
