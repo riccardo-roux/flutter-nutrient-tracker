@@ -72,6 +72,15 @@ class _IntervalProgressBarState extends State<IntervalProgressBar> {
       delimiters.add(math.min(constraints.max / refMax, 1));
     }
 
+    final percentToDisplay =
+        constraints.min == 0 || value.max >= constraints.max
+        ? constraints.max
+        : constraints.min;
+
+    final textToDisplay = value.max >= constraints.max
+        ? "% of TUL"
+        : "% of RDI";
+
     return Row(
       children: [
         Expanded(
@@ -91,17 +100,16 @@ class _IntervalProgressBarState extends State<IntervalProgressBar> {
           ),
         ),
 
-        if (widget.constraints.min > 0)
-          RichText(
-            text: TextSpan(
-              children:
-                  Interval.times_scalar(
-                    widget.value,
-                    100 / widget.constraints.min,
-                  )!.toTextSpans(minColor: minColor, maxColor: maxColor) +
-                  [TextSpan(text: " %")],
-            ),
+        RichText(
+          text: TextSpan(
+            children:
+                Interval.times_scalar(
+                  widget.value,
+                  100 / percentToDisplay,
+                )!.toTextSpans(minColor: minColor, maxColor: maxColor) +
+                [TextSpan(text: textToDisplay)],
           ),
+        ),
       ],
     );
   }
