@@ -20,34 +20,6 @@ class IntervalProgressBar extends StatefulWidget {
 }
 
 class _IntervalProgressBarState extends State<IntervalProgressBar> {
-  @override
-  Widget build(BuildContext context) {
-    if (widget.constraints.min == 0 && widget.constraints.max.isInfinite) {
-      return SizedBox.shrink();
-    }
-
-    return Row(
-      children: [
-        Expanded(
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child: CustomPaint(
-              painter: IntervalProgressBarCustomPainter(
-                widget.value,
-                widget.constraints,
-              ),
-              size: Size(double.infinity, 20),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class IntervalProgressBarCustomPainter extends CustomPainter {
-  const IntervalProgressBarCustomPainter(this.value, this.constraints);
-
   static const notHighEnoughMinColor = Colors.grey;
   static final notHighEnoughMaxColor = Colors.grey.shade700;
   static const okMinColor = Colors.green;
@@ -55,23 +27,14 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
   static const tooHighMinColor = Colors.red;
   static final tooHighMaxColor = Colors.red.shade900;
 
-  final Interval value;
-
-  ///Must NOT have both min = 0 and max = double.infinity simultaneously
-  final Interval constraints;
-
   @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint();
-    paint.style = .stroke;
-    paint.strokeWidth = 2;
-    paint.color = Colors.black;
+  Widget build(BuildContext context) {
+    if (widget.constraints.min == 0 && widget.constraints.max.isInfinite) {
+      return SizedBox.shrink();
+    }
 
-    Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
-
-    canvas.drawRect(rect, paint);
-
-    rect = rect.deflate(paint.strokeWidth);
+    final value = widget.value;
+    final constraints = widget.constraints;
 
     Color maxColor;
 
@@ -97,11 +60,89 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
         ? constraints.min * 1.3
         : constraints.max * 1.3;
 
+    final double maxProportion = math.min(value.max / refMax, 1);
+
+    final double minProportion = math.min(value.min / refMax, 1);
+
+    List<double> delimiters = List.empty(growable: true);
+
+    delimiters.add(math.min(constraints.min / refMax, 1));
+
+    if (constraints.max.isFinite) {
+      delimiters.add(math.min(constraints.max / refMax, 1));
+    }
+
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child: CustomPaint(
+              painter: IntervalProgressBarCustomPainter(
+                value: value,
+                minColor: minColor,
+                maxColor: maxColor,
+                minProportion: minProportion,
+                maxProportion: maxProportion,
+                delimiters: delimiters,
+              ),
+              size: Size(double.infinity, 20),
+            ),
+          ),
+        ),
+
+        if (widget.constraints.min > 0)
+          RichText(
+            text: TextSpan(
+              children:
+                  Interval.times_scalar(
+                    widget.value,
+                    100 / widget.constraints.min,
+                  )!.toTextSpans(minColor: minColor, maxColor: maxColor) +
+                  [TextSpan(text: " %")],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class IntervalProgressBarCustomPainter extends CustomPainter {
+  const IntervalProgressBarCustomPainter({
+    required this.value,
+    required this.minColor,
+    required this.maxColor,
+    required this.minProportion,
+    required this.maxProportion,
+    required this.delimiters,
+  });
+
+  final Interval value;
+
+  final Color minColor;
+  final Color maxColor;
+  final double minProportion;
+  final double maxProportion;
+
+  ///proportions
+  final List<double> delimiters;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint();
+    paint.style = .stroke;
+    paint.strokeWidth = 2;
+    paint.color = Colors.black;
+
+    Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
+
+    canvas.drawRect(rect, paint);
+
+    rect = rect.deflate(paint.strokeWidth);
+
     //Draw max filling
     paint.style = .fill;
     paint.color = maxColor;
-
-    final maxProportion = math.min(value.max / refMax, 1);
 
     canvas.drawRect(
       Rect.fromLTWH(
@@ -116,8 +157,6 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
     //Draw min filling
     paint.color = minColor;
 
-    final minProportion = math.min(value.min / refMax, 1);
-
     canvas.drawRect(
       Rect.fromLTWH(
         rect.left,
@@ -131,16 +170,10 @@ class IntervalProgressBarCustomPainter extends CustomPainter {
     //Draw min and max constraints
     paint.color = Colors.black;
 
-    canvas.drawLine(
-      Offset(math.min(constraints.min / refMax, 1) * rect.width, rect.top),
-      Offset(math.min(constraints.min / refMax, 1) * rect.width, rect.height),
-      paint,
-    );
-
-    if (constraints.max.isFinite) {
+    for (int i = 0; i < delimiters.length; i++) {
       canvas.drawLine(
-        Offset(math.min(constraints.max / refMax, 1) * rect.width, rect.top),
-        Offset(math.min(constraints.max / refMax, 1) * rect.width, rect.height),
+        Offset(delimiters[i] * rect.width, 0),
+        Offset(delimiters[i] * rect.width, size.height),
         paint,
       );
     }

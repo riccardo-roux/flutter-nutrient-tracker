@@ -164,14 +164,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-            child: SizedBox(
-              width: double.infinity,
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Column(
+            child: Column(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Column(
                         children: [
                           Text(
                             foodName,
@@ -182,17 +181,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
-                      IconButton(
-                        onPressed: () =>
-                            setState(() => addedFoods.removeAt(index)),
-                        icon: Icon(Icons.delete, color: Colors.red),
-                      ),
-                    ],
-                  ),
+                    ),
+                    IconButton(
+                      onPressed: () =>
+                          setState(() => addedFoods.removeAt(index)),
+                      icon: Icon(Icons.delete, color: Colors.red),
+                    ),
+                  ],
+                ),
 
-                  Divider(),
-                ],
-              ),
+                Divider(),
+              ],
             ),
           );
         },

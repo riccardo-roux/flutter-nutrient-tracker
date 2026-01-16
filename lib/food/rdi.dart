@@ -432,12 +432,19 @@ final SODIUM = RDIAndTULTable(
 );
 
 class RDI {
-  const RDI(this.age, this.genderData, this.weight, this.proneToKidneyStones);
+  const RDI(
+    this.age,
+    this.genderData,
+    this.weight,
+    this.proneToKidneyStones, {
+    this.preferredWeightUnit = "kg",
+  });
 
   ///in years
   final double age;
   final GenderData genderData;
-  final int? weight;
+  final double? weight;
+  final String preferredWeightUnit;
   final bool proneToKidneyStones;
 
   Food getRDI() {
