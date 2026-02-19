@@ -6,6 +6,7 @@ import 'package:flutter_nutrient_tracker/food/foods/blackberry.dart';
 import 'package:flutter_nutrient_tracker/food/foods/broccoli.dart';
 import 'package:flutter_nutrient_tracker/food/foods/butter.dart';
 import 'package:flutter_nutrient_tracker/food/foods/chicken_egg.dart';
+import 'package:flutter_nutrient_tracker/food/foods/chicken_heart.dart';
 import 'package:flutter_nutrient_tracker/food/foods/dairy.dart';
 import 'package:flutter_nutrient_tracker/food/foods/extra_virgin_olive_oil.dart';
 import 'package:flutter_nutrient_tracker/food/foods/sardine.dart';
@@ -26,5 +27,6 @@ HashMap<String, Food> getFoods(bool? isMale) {
     MapEntry("Frozen spinach", getRawFrozenSpinach(isMale)),
     MapEntry("Plain greek yogourt", getPlainGreekYogourt(isMale)),
     MapEntry("Frozen blackberry", getFrozenBlackberry(isMale)),
+    MapEntry("Raw chicken heart", getRawChickenHeart(isMale)),
   ]);
 }
